@@ -1,27 +1,28 @@
 ---
 name: to-tickets
-description: Turn a conversation, plan, or milestone brainstorm into tickets in the repo's issue tracker that show what to build through the user story, the outcome, the user's own decisions, and sourced context. Use whenever drafting, filing, or editing tickets or issues.
+description: Turn a conversation, plan, or milestone brainstorm into tickets in the repo's issue tracker that show what to build through the user story, the outcome, the user's own decisions, and the resources they gave. Use whenever drafting, filing, or editing tickets or issues.
 ---
 
 # To Tickets
 
-Ticket = **intent**: what to build, seen from the user's side, plus the facts that shape it. The implementer owns the how and reads every line as a requirement unless it is marked as context.
+Ticket = **intent**: what to build, seen from the user's side. The implementer owns the how, reads the code when they build, and reads every line as a requirement.
+
+No code state in a ticket: what the code does today, which libraries, services, or limits it has. It is stale by the time the ticket is built, and the implementer reads the code anyway.
 
 ## Provenance
 
 Sort every line by kind:
 
-| Kind | Who supplies it | In the ticket | Check |
-|---|---|---|---|
-| **Decision** | the user only | Decided, Outcome, Out of scope; binding | traced to the user |
-| **Fact** | anyone, with a source | Context; not binding | sourced, phrased as fact, no "should" |
-| **Proposal** | you, reviewers, researchers, subagents | out, unless the user approves it | — |
+| Kind | Who supplies it | In the ticket |
+|---|---|---|
+| **Decision** | the user only | Decided, Outcome, Out of scope; binding |
+| **Resource** | the user's links, docs, boards, images | Resources |
+| **Proposal** | you, reviewers, researchers, subagents | out, unless the user approves it |
 
 - Decisions carry their source: the user and the date; a short quote only where the wording matters
-- Mechanisms, data models, libraries, endpoints, paths, commands, numbers, limits, UI specifics → Decided only when the user chose them, Context only as verified fact
+- Mechanisms, data models, libraries, endpoints, paths, commands, numbers, limits, UI specifics → Decided only when the user chose them, else out
 - "Yes" to a summary approves the summary only
 - "Ok" to your proposal or explanation → record the user's goal behind it, not your design; binds the implementer only if the user says so when asked, else `<topic>: implementer's call`
-- Unverified claims stay out, even as context
 - Same rules when editing a ticket, milestone, or parent, including edits after a review
 
 ## 1. Gather
@@ -31,10 +32,9 @@ Sort every line by kind:
   - user stories: who, what they want, why, the cases and pictures the user described
   - outcomes, decisions + sources, exclusions, open questions
   - resources the user gave: links, docs, threads, screenshots, images, Miro or Figma boards
-  - facts found along the way, with their sources: today's state, external limits, costs, accounts and credentials needed, related tickets and PRs
-- Code: vocabulary, natural slices, and today's state
+- Code: vocabulary and natural slices only
 - Port or rewrite: Decided holds the user's scope rule ("port all of it"), not an inventory of the old behavior
-- Done: every decision and fact sourced, every other idea marked as yours
+- Done: every decision sourced, every other idea marked as yours
 
 ## 2. Slice
 
@@ -63,7 +63,7 @@ Sort every line by kind:
 As <who>, I want <what>, so that <why>.
 
 <as long as it takes for a stranger to picture the result, from the user's side:
-today vs. after, a walkthrough of the cases from the conversation, and a picture
+what the user sees before vs. after, a walkthrough of the cases from the conversation, and a picture
 when it shows faster>
 
 ## Outcome
@@ -78,30 +78,26 @@ when it shows faster>
 
 - <only what the user excluded>
 
-## Context
+## Resources
 
-- Resources: <link>: <what it is for>
-- Today: <the state the story starts from>
-- <limit, cost, account, credential, or other force that shapes the build>: <source>
-- Related: <ticket or PR>: <what it touches>
+- <link>: <what it is for>
 ```
 
 - The user story is the heart: the headline says who, what, why; the body shows what gets built, at any length; "so that" may go when it's obvious
 - Pictures: images, screenshots, ASCII flows, breadboards, before/after tables, states, HTML, Miro or Figma boards; embed or link the user's own
 - The story shows what the user sees and does; what the user didn't decide stays rough: name it ("a list of letters"), don't design it
 - Outcome = what a user, caller, or operator sees; would the line change with the implementation? → method, cut it
-- Context states facts; the implementer draws the conclusions; long context goes in a `<details>` block
 - Domain language; no file paths, code, or step lists
 - Empty section → left out; empty Decided is normal
-- Outcome and Decided fit one screen; shared context → milestone or parent, same rules
+- Outcome and Decided fit one screen
 
 ## 5. Provenance check
 
 - On the full drafts, and again on the lines changed after each revision
-- Fresh subagent gets the user's messages, each with the message it answers, the sources behind Context, and the drafts; not your reasoning
-- It returns every Decision line it cannot trace to the user, and every Context line without a source or phrased as advice
+- Fresh subagent gets the user's messages, each with the message it answers, and the drafts; not your reasoning
+- It returns every line it cannot trace to the user, and any code state
 - Cut each line, or ask the user
-- Done: every line traced or sourced
+- Done: every line traced to the user
 
 ## 6. Show
 
