@@ -4,9 +4,7 @@ Personal agent skills.
 
 `implement` builds an authorized feature, fix, or handoff with minimal, maintainable code and verified behavior. It uses the installed `codebase-design` skill for design decisions and `effect` for Effect v4 work; it does not introduce Effect into other projects. `improve` is a fresh-eyes second pass after implementation: it re-solves the problem, cuts what the solution doesn't need, proposes cuts that change agreed behavior, runs the `effect` cold review on Effect diffs, and hints at `audit-effect` for Effect mismatches that recur beyond the change.
 
-`effect` replaces the upstream `kitlangton/skills` Effect skill. It holds no library docs: it sends agents to the `.repos/effect` checkout, its agent docs, and the installed package at every mechanism they write, keeps one Patterns table of hand-written shapes and the Effect constructs that model them, maps Node facilities to Effect's platform modules, and defines the cold review that `improve` and `resolve` run. Add a row when a review catches a shape the table misses.
-
-`effect-design` holds the Effect v4 design rules: typed errors at interfaces, services as seams, layers built once at the root, scoped lifetimes, Schema at every boundary, and the v4 names agents still get wrong from v3. It pairs with `codebase-design`; the PR review's design stage loads it for Effect repositories.
+`effect` and `effect-design` live in `konzeptlab/factory`: install them from there with `npx skills add konzeptlab/factory -g --skill effect --skill effect-design`.
 
 `refactor` simplifies the code under discussion while preserving observable behavior through small, verified changes.
 
