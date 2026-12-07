@@ -10,6 +10,7 @@ Build exactly what was asked. Minimal code, verified. Every line is a liability.
 ## 1. Contract
 
 - Read: request, repo instructions, affected code, callers, tests, worktree changes
+- Large or unfamiliar repo: search with subagents (`$subagents`)
 - Issue (referenced, or `<N>` in `<prefix>/<N>-<slug>`): `gh issue view <N> -R <owner>/<repo> --json title,body,comments,milestone`; milestone = context, not scope
 - Pin: outcome, acceptance behavior, what stays unchanged
 - Handoffs and agent suggestions ≠ requirements
@@ -56,7 +57,7 @@ Build exactly what was asked. Minimal code, verified. Every line is a liability.
 
 ## 6. Review
 
-- Fresh subagent: diff + request, not your reasoning
+- Fresh subagent (`$subagents`): diff + request, not your reasoning
 - Check:
   - code in the wrong module or package
   - details leaking across interfaces (storage, vendor types, config, env, internal errors)

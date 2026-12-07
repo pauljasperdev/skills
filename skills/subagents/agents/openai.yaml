@@ -1,0 +1,4 @@
+interface:
+  display_name: "Subagents"
+  short_description: "Subagent roles and briefs: explorer, solver, reviewer"
+  default_prompt: "Use $subagents to pick the subagent role for this work and brief it."

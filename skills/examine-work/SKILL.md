@@ -27,7 +27,7 @@ Investigate read-only, propose a design, report it for discussion before anythin
   - no details leaking across interfaces
   - dependencies point the right way
 - Skills: `$codebase-design` (interfaces, seams), `$effect`, `$vercel-react-best-practices` (React, Next.js), `$frontend-design` (UI), `$writing-for-agents` (agent docs)
-- Read-only scouts when delegation is available
+- Searches across many files: subagents (`$subagents`)
 - Done: core approach backed by evidence, or its gaps named
 
 ## 2. Report

@@ -14,7 +14,7 @@ Implementation done. Now review it and refactor. Existing code = one draft, not 
 
 - Restate the goal and each problem as outcomes
 - Before rereading the diff: sketch the smallest solution you'd write today, library and existing code first
-- Large change: a subagent that hasn't seen the code sketches from the request alone
+- Large change: a subagent (`$subagents`) that hasn't seen the code sketches from the request alone
 - Diff vs sketch: every extra mechanism, column, option, retry path, hand-rolled library feature → cut candidate
 - Big diff for few problems = signal
 - Done: every problem sketched, every difference listed
@@ -35,7 +35,7 @@ Implementation done. Now review it and refactor. Existing code = one draft, not 
 
 ## 3. Review
 
-- Fresh subagent: diff + request, not your reasoning
+- Fresh subagent (`$subagents`): diff + request, not your reasoning
 - Check:
   - code in the wrong module or package
   - details leaking across interfaces (storage, vendor types, config, env, internal errors)
