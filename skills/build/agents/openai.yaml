@@ -1,0 +1,7 @@
+interface:
+  display_name: "Build"
+  short_description: "Implement, then improve, in one run"
+  default_prompt: "Use $build to implement the requested change, then take the improve second pass over it before reporting."
+
+policy:
+  allow_implicit_invocation: false
