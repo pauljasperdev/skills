@@ -46,7 +46,7 @@ Done when every question has an answer ending in its deshalb, or a one-line reas
 - It may hold more than a short ever will. It says nothing about Paul, drafts or next steps.
 - Calculations go below it in a **Quellen- und Prüfanhang**, with the inputs of every calculation and, per question, the sources checked.
 
-Done when the Report and its appendix, and nothing else, are in the file your brief names, and your final message gives the core statement in one sentence, the findings you consider strongest, and the gaps that remain.
+Done when the Report and its appendix, and nothing else, are in the file your brief names, and your final message gives the core statement in one sentence and the gaps that remain.
 
 ## A review comes back
 

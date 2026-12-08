@@ -14,7 +14,7 @@ Two passes in one run: `implement` builds, `improve` takes the second pass. Both
 
 - Follow [implement](../implement/SKILL.md) in full, including its Review
 - Stopped on a question or blocked → give implement's Report and stop; improve waits for the answer
-- Done: implement's Report written
+- Done: implement's Review clean
 
 ## 2. Improve
 
@@ -22,7 +22,8 @@ Two passes in one run: `implement` builds, `improve` takes the second pass. Both
 
 ## Report
 
-One screen:
+One report for both passes:
 
-- implement's Report
-- improve's Report
+- **Needs you** first: open questions, blockers, improve's proposed cuts; else "Nothing needs you."
+- **Status**, one line: done and verified, or what is unverified, unreviewed, or blocked. Unverified ≠ done.
+- Mechanisms, checks, cuts applied, and review details only when the user asks.

@@ -46,4 +46,4 @@ Both skill entry points select their own worktree behavior; omit `reuseWorktree`
 
 Launch and verify under `to-thread`'s step 4. The prepared `worktree` workspace strategy makes T3 create the thread, worktree, and first message in one launch, starting from the base branch or its origin counterpart per T3's `newWorktreesStartFromOrigin` setting. T3 runs scripts marked `runOnWorktreeCreate` before the agent starts, holding the first run in `preparing`; no configured setup is valid. The adapter prepends a gate requiring successful setup before the task starts. Never run setup again.
 
-For a launched thread, verify the new worktree on the exact requested branch and directory `expected.worktreeName`, the requested model/options, and the first turn. Report `setup: started` or `not-configured`; a started setup and first turn are launch receipts, not completion evidence.
+For a launched thread, verify the new worktree on the exact requested branch and directory `expected.worktreeName`, the requested model/options, and the first turn. Put `setup: started` or `not-configured` in the receipt; a started setup and first turn are launch receipts, not completion evidence.

@@ -74,4 +74,4 @@ Only after a verified launch, set the issue's Status to In Progress and link it 
 
 Never change an issue for preview, blocked, existing, failed, or unverified results. On a Status or link failure, retain the thread and report it.
 
-Report the selector, repository, profile/model, and counts, then one row per selected issue: number, title, T3 thread link/worktree, setup status, verified Status change, issue link, and result. Account for every selected issue, including Triage, blocked, failed, and unattempted results; include named blockers and concrete failures.
+Report what needs the user first: Triage issues awaiting their call, and blocked, failed, or unattempted issues with the named blocker or concrete failure; else "Nothing needs you." Then status in one line: how many issues were dispatched and verified, with each thread `link`. Account for every selected issue. A full table (worktree, setup, Status change, issue link) only when the user asks.

@@ -92,7 +92,7 @@ Done when every graphic has a composition and each one sits where the house styl
 2. Snapshot the hook, a two-line caption, every graphic at its entrance, middle and exit, and the last frame. Look at each one: the speaker leans in and sits up, so a graphic that clears the eyes at its entrance can cover them two seconds later.
 3. Start Studio with `preview --background --port 30<NN>` and give the user the URL. Stop it with `preview --stop` when they are done.
 
-Report what was looked at and what was only machine-checked. Transcription and waveform analysis are an audio check, reported as that; listening is something the user does in Studio.
+Report what needs the user first: the Studio URL, and listening, which they do in Studio. Then status in one line: what was only machine-checked; transcription and waveform analysis are an audio check, reported as that. What you looked at only when the user asks.
 
 ### 7. Revise
 

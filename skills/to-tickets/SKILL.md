@@ -110,4 +110,4 @@ when it shows faster>
 - Blockers first; native blocking relation, else a `Blocked by` line
 - Attach the named milestone or parent; leave existing parents unchanged
 - State: the one the user named, else where the repo's docs put agent-filed work (inbox, triage); docs silent → ask
-- Report: link, state, blockers per ticket
+- Report: anything not published as approved first, then one link per ticket
