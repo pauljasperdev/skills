@@ -2,7 +2,7 @@
 
 Personal agent skills.
 
-`implement` builds an authorized feature, fix, or handoff with minimal, maintainable code and verified behavior. It uses the installed `codebase-design` skill for design decisions and `effect` for Effect v4 work; it does not introduce Effect into other projects. `improve` is a fresh-eyes second pass after implementation: it re-solves the problem, cuts what the solution doesn't need, proposes cuts that change agreed behavior, runs the `effect` cold review on Effect diffs, and hints at `audit-effect` for Effect mismatches that recur beyond the change. `build` runs both in one go: `implement`, then `improve`; it reads them as sibling files, so install all three together.
+`implement` builds an authorized feature, fix, or handoff with minimal, maintainable code and verified behavior. It uses the installed `codebase-design` skill for design decisions and `effect` with `effect-design` for Effect v4 work; it does not introduce Effect into other projects. `improve` is a fresh-eyes second pass after implementation: it re-solves the problem, cuts what the solution doesn't need, proposes cuts that change agreed behavior, runs the `effect` cold review on Effect diffs, and hints at `audit-effect` for Effect mismatches that recur beyond the change. `build` runs both in one go: `implement`, then `improve`; it reads them as sibling files, so install all three together.
 
 `subagents` lists the models a subagent can run on and what each suits. `implement`, `improve` and `examine-work` point to it, so install it with them.
 
@@ -34,7 +34,7 @@ The `gemhog-*` skills are the Gemhog content pipeline; Notion holds the content 
 
 `issue2thread` uses `to-worktree-thread` with issue selection, blocker gating, examination prompts, Status updates, and issue links on the new threads. `issue2claude` and `issue2codex` select default profiles owned by `issue2thread`; an explicit user model, provider, or option overrides those defaults through the adapter CLI. Install both dispatch skills alongside the issue skills.
 
-`examine-work` investigates prompts or supplied briefs read-only without requiring a tracker. Its report is a discussion basis written to be read bottom up: the decisions last, above them a TL;DR and a plain-language summary, above those the current and proposed design in code and ASCII or HTML diagrams, then changes, tests, and evidence gaps. Use it standalone, for example: `$examine-work investigate adding CSV export to the current dashboard`.
+`examine-work` investigates prompts or supplied briefs read-only without requiring a tracker. Its report is a discussion basis written to be read bottom up: the decisions last, above them a TL;DR and a plain-language summary, above those the current and proposed design in code and ASCII or HTML diagrams, then changes, tests, and evidence gaps. Use it standalone, for example: `$examine-work investigate adding CSV export to the current dashboard`. It designs with `codebase-design` and, for Effect code, `effect-design` from `konzeptlab/factory`.
 
 `examine-issue` wraps `examine-work` with issue retrieval, milestone context, a Status change to In Progress, and a link from the issue to its T3 thread before repository investigation. Install both together (`--skill examine-issue examine-work`), including when using the issue dispatchers. Explicit read-only invocations skip the change; dispatched examinations leave Status changes to the dispatcher.
 

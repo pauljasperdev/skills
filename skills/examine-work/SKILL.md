@@ -20,13 +20,13 @@ Investigate read-only, propose a design, report it for discussion before anythin
 - Verify claims against source and installed versions
 - Requirement or design choice? Label each
 - Existing codebase pattern first: search how the repo already solves this problem, propose following it with `path:line`; new pattern only when none fits, with the reason
-- Each proposed mechanism cites its library construct (`$effect` lookup for Effect)
+- Each proposed mechanism cites its library construct
 - "Library can't do X" needs `path:line`; otherwise unverified → evidence gaps
 - Proposed design:
   - each piece in the module or package that owns it
   - no details leaking across interfaces
   - dependencies point the right way
-- Skills: `$codebase-design` (interfaces, seams), `$effect`, `$vercel-react-best-practices` (React, Next.js), `$frontend-design` (UI), `$writing-for-agents` (agent docs)
+- Design skills: `$codebase-design` (modules, interfaces, seams), `$effect-design` for Effect code (services, layers, errors)
 - Searches across many files: subagents (`$subagents`)
 - Done: core approach backed by evidence, or its gaps named
 
