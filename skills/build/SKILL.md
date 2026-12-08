@@ -22,7 +22,4 @@ Two passes in one run: `implement` builds, `improve` takes the second pass. Both
 
 ## Report
 
-One screen:
-
-- implement's Report
-- improve's Report
+One report covering both passes.

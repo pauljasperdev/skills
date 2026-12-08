@@ -64,14 +64,11 @@ Build exactly what was asked. Minimal code, verified. Every line is a liability.
   - dependency direction, reaching into internals
   - rule or constant owned twice
   - Effect diff: `$effect` cold review
-- Fix valid findings; rejected → report with refuting source
+- Fix valid findings; rejected → keep the refuting source
 - Repeat with a fresh subagent until clean
 
 ## Report
 
 - Delivered behavior
-- Mechanisms with source `path:line`
-- Checks run
-- Review: fixed, rejected, open
-- Open questions, verification gaps
+- Open questions
 - Unverified, unreviewed, or blocked ≠ done
