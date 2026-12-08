@@ -61,7 +61,4 @@ Write one standalone prompt per confirmed family containing:
 
 ## 4. Report
 
-- **Verdict** first: the assessment, and any scope left uninspected.
-- **Show** each confirmed family, by priority: classification and consequence in plain words, the hand-written shape and the Effect construct replacing it as a short before/after snippet, representative links, then its prompt.
-- **Decisions** last, numbered, each with your recommendation: which prompts to run first; Patterns rows to add for mechanisms the table missed.
-- Scope, versions, guidance, coverage record, dispositions, good examples, and hypotheses not borne out when the user asks.
+Lead with the assessment and highest-value opportunities. State scope, versions, guidance used, and limits. Per family: classification, priority, mechanism and consequence, representative links, direction, exceptions, prompt. Then the coverage record and dispositions, good examples to keep, hypotheses not borne out, and Patterns rows to add for mechanisms the table missed.

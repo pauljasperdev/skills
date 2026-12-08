@@ -42,7 +42,7 @@ Implementation done. Now review it and refactor. Existing code = one draft, not 
   - dependency direction, reaching into internals
   - rule or constant owned twice
   - Effect diff: `$effect` cold review
-- Fix valid findings; rejected → keep the refuting source for when the user asks
+- Fix valid findings; rejected → keep the refuting source
 - Repeat with a fresh subagent until clean
 
 ## Guardrails
@@ -54,7 +54,6 @@ Implementation done. Now review it and refactor. Existing code = one draft, not 
 
 ## Report
 
-- **Verdict** first: done and verified, or what is unverified, unreviewed, or blocked; whether anything needs the user. Unverified ≠ done.
-- **Show** the diff size before → after, and the solution's final shape inline: a before/after flow, a tree, or the code. Plain words.
-- **Decisions** last, numbered, each with your recommendation: each proposed cut with what it saves and its trade-off; `$effect` Patterns rows to add.
-- Applied cuts, checks, and review details when the user asks.
+- Diff size before and after
+- Proposed cuts and `$effect` Patterns rows to add, each with its trade-off
+- Unverified, unreviewed, or blocked ≠ done

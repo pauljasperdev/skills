@@ -64,12 +64,11 @@ Build exactly what was asked. Minimal code, verified. Every line is a liability.
   - dependency direction, reaching into internals
   - rule or constant owned twice
   - Effect diff: `$effect` cold review
-- Fix valid findings; rejected → keep the refuting source for when the user asks
+- Fix valid findings; rejected → keep the refuting source
 - Repeat with a fresh subagent until clean
 
 ## Report
 
-- **Verdict** first: done and verified, or what is unverified, unreviewed, or blocked; whether anything needs the user. Unverified ≠ done.
-- **Show** the delivered behavior in the form quickest to grasp: a before/after flow, a tree, the code's final shape inline, a rendered UI. Plain words; define each term where it first appears.
-- **Decisions** last, numbered, each with your recommendation.
-- Checks and review details when the user asks.
+- Delivered behavior
+- Open questions
+- Unverified, unreviewed, or blocked ≠ done

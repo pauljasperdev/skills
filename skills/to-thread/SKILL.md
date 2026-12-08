@@ -58,4 +58,4 @@ Call `t3_thread_launch` with the `launch` object unchanged. After an error or lo
 
 Then `t3_thread_read` the new thread and match it against `expected`: title, branch, `worktreePath` (or the worktree's directory name `worktreeName`), provider/model/options, and the prompt as the first user message with a started turn. A mismatch or failed turn is an error: report it, preserve the thread for diagnosis, and stop. A batch wrapper may continue only for errors isolated to one task.
 
-Report the thread `link`, with any failure or mismatch first. A started first turn is a launch receipt, not evidence that the task completed. Return the full receipt (provider/model, result, `link`, branch, worktree, `expected.setup`) to a calling wrapper before its follow-up actions.
+Report the provider/model, result, thread `link`, branch, worktree, and `expected.setup`. A started first turn is a launch receipt, not evidence that the task completed. Return the receipt to a calling wrapper before its follow-up actions.

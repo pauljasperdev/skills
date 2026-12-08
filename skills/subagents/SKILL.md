@@ -5,7 +5,7 @@ description: Which model to give a subagent. Use before delegating work.
 
 # Subagents
 
-Hand off a task when it would flood your context (many files, long output) or splits into independent pieces; do small tasks yourself. The prompt is all the subagent sees: give it the paths, decisions and the answer shape you want, and ask for a short return. Relay its result as you report your own work: verdict, the finding shown, decisions with your recommendation.
+Hand off a task when it would flood your context (many files, long output) or splits into independent pieces; do small tasks yourself. The prompt is all the subagent sees: give it the paths, decisions and the answer shape you want, and ask for a short return.
 
 | Model | Use for |
 |---|---|
