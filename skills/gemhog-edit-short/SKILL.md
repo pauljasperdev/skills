@@ -77,7 +77,7 @@ Done when every scene holds a heading and a graphic, the Beleg is filled, and `n
 2. `export "<folder>" --draft` renders `prep/draft.mp4` and prints `PASS` or `FAIL` lines for length, black or dark frames, loudness, and the captions against a transcript of the render. Explain or fix every `FAIL`.
 3. Start Studio with `npx --yes hyperframes@<pinned> preview --background --port 30<NN>` inside `hyperframes/` and give the user the URL.
 
-Report what needs the user first: the Studio URL, and listening, which they do. Then status in one line: what was only machine-checked; transcription and loudness are audio checks. What you looked at only when the user asks. The card moves to **Pre-Edit** after the first pass with the placeholder, to **Edit** after the pass with the take.
+Report what you looked at and what was only machine-checked. Transcription and loudness are audio checks; listening is something the user does. The card moves to **Pre-Edit** after the first pass with the placeholder, to **Edit** after the pass with the take.
 
 ### 6. Revise
 

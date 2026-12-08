@@ -49,7 +49,7 @@ Done when every Report has a final verdict.
 
 Write each Report that passed, or whose open findings you will name, to the top of its idea's page, above the original idea entry: the Report, then the appendix collapsed as **Quellen- und Prüfanhang**. Set `Status` to **Researched**. Fetch each page again to confirm.
 
-Under a production order (an idea in Up Next, gemhog-content) the script follows at once, with `gemhog-script`; Paul reads the Report when he wants to. Under an order for the Report only, tell him first the gaps still open after review, else that nothing needs him; then per idea one line with the core statement, until when the Report holds, and the page link; and stop. The findings and the verdict stay on the page until he asks.
+Under a production order (an idea in Up Next, gemhog-content) the script follows at once, with `gemhog-script`; Paul reads the Report when he wants to. Under an order for the Report only, tell him per idea the core statement, the strongest findings, the verdict, the gaps that remain, and until when the Report holds, and stop.
 
 ## Other orders
 

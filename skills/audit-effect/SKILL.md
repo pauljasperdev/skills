@@ -61,7 +61,7 @@ Write one standalone prompt per confirmed family containing:
 
 ## 4. Report
 
-- **Needs you** first: which prompts to run, in priority order; Patterns rows to add for mechanisms the table missed; else "Nothing needs you."
-- **Status**, one line: the assessment, and any scope left uninspected.
-- Per confirmed family: one line (classification, mechanism, consequence), then its prompt.
-- Scope, versions, guidance, coverage record, dispositions, good examples, and hypotheses not borne out only when the user asks.
+- **Verdict** first: the assessment, and any scope left uninspected.
+- **Show** each confirmed family, by priority: classification and consequence in plain words, the hand-written shape and the Effect construct replacing it as a short before/after snippet, representative links, then its prompt.
+- **Decisions** last, numbered, each with your recommendation: which prompts to run first; Patterns rows to add for mechanisms the table missed.
+- Scope, versions, guidance, coverage record, dispositions, good examples, and hypotheses not borne out when the user asks.

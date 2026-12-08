@@ -54,6 +54,7 @@ Implementation done. Now review it and refactor. Existing code = one draft, not 
 
 ## Report
 
-- **Needs you** first: each proposed cut, one line with what it saves and its trade-off; `$effect` Patterns rows to add; else "Nothing needs you."
-- **Status**, one line: done and verified, or what is unverified, unreviewed, or blocked. Unverified ≠ done.
-- Diff size, applied cuts, checks, and review details only when the user asks.
+- **Verdict** first: done and verified, or what is unverified, unreviewed, or blocked; whether anything needs the user. Unverified ≠ done.
+- **Show** the diff size before → after, and the solution's final shape inline: a before/after flow, a tree, or the code. Plain words.
+- **Decisions** last, numbered, each with your recommendation: each proposed cut with what it saves and its trade-off; `$effect` Patterns rows to add.
+- Applied cuts, checks, and review details when the user asks.

@@ -24,6 +24,7 @@ Two passes in one run: `implement` builds, `improve` takes the second pass. Both
 
 One report for both passes:
 
-- **Needs you** first: open questions, blockers, improve's proposed cuts; else "Nothing needs you."
-- **Status**, one line: done and verified, or what is unverified, unreviewed, or blocked. Unverified ≠ done.
-- Mechanisms, checks, cuts applied, and review details only when the user asks.
+- **Verdict** first: done and verified, or what is unverified, unreviewed, or blocked; whether anything needs the user. Unverified ≠ done.
+- **Show** the delivered behavior after both passes, in the form quickest to grasp: a before/after flow, a tree, the code's final shape inline, a rendered UI; diff size before → after improve. Plain words.
+- **Decisions** last, numbered, each with your recommendation: open questions, improve's proposed cuts.
+- Checks, applied cuts, and review details when the user asks.

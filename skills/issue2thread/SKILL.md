@@ -74,4 +74,14 @@ Only after a verified launch, set the issue's Status to In Progress and link it 
 
 Never change an issue for preview, blocked, existing, failed, or unverified results. On a Status or link failure, retain the thread and report it.
 
-Report what needs the user first: Triage issues awaiting their call, and blocked, failed, or unattempted issues with the named blocker or concrete failure; else "Nothing needs you." Then status in one line: how many issues were dispatched and verified, with each thread `link`. Account for every selected issue. A full table (worktree, setup, Status change, issue link) only when the user asks.
+Lead with the verdict: how many issues were dispatched and verified. Then a board accounting for every selected issue, one line each:
+
+```text
+DISPATCHED     #12 CSV export        → <thread link>
+NEEDS YOU      #15 Billing page      Triage: your call to start
+BLOCKED        #16 Search            ← #13 open
+FAILED         #17 Upload            provider unavailable
+UNATTEMPTED    #18 Export filters    batch stopped at #17
+```
+
+Worktree, setup, and Status-change details when the user asks.
