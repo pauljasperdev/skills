@@ -18,6 +18,12 @@ Investigate read-only, propose a design, report it for discussion before anythin
 
 - Trace: affected behavior, owners, callers, similar code, runtime wiring, tests
 - Verify claims against source and installed versions
+- Sources, in order; memory and nearby code are leads, not sources:
+  1. Repo: owners, callers, similar code, tests
+  2. Library: `.repos/<lib>` checkout, else `node_modules/<lib>`; version from the lockfile
+  3. Library docs: `LLMS.md`/`AGENTS.md`, bundled docs, JSDoc, tests
+  4. Web: official docs, changelogs, issues, for what 1–3 don't settle
+- Unclear or contradicted → look it up before writing it down
 - Requirement or design choice? Label each
 - Existing codebase pattern first: search how the repo already solves this problem, propose following it with `path:line`; new pattern only when none fits, with the reason
 - Each proposed mechanism cites its library construct
@@ -28,7 +34,7 @@ Investigate read-only, propose a design, report it for discussion before anythin
   - dependencies point the right way
 - Design skills: `$codebase-design` (modules, interfaces, seams), `$effect-design` for Effect code (services, layers, errors)
 - Searches across many files: subagents (`$subagents`)
-- Done: core approach backed by evidence, or its gaps named
+- Done: core approach backed by evidence; a gap stays only when no source above would close it, naming the ones checked
 
 ## 2. Report
 
