@@ -8,6 +8,8 @@ Personal agent skills.
 
 `effect` and `effect-design` live in `konzeptlab/factory`: install them from there with `npx skills add konzeptlab/factory -g --skill effect --skill effect-design`.
 
+`digest` is user-invoked: send `/digest` after a reply that is cluttered or dumbed down, and the agent rewrites it to be read at a glance without losing depth. It traces the scenario you'd worry about (a change, a failure, a deploy) through each option, keeps what you need for the job, shows it as diagrams with labelled arrows, code or numbers, and checks the result against your usual questions: what, why, gain, loss, how, what breaks. `examples.md` holds before/after pairs.
+
 `refactor` simplifies the code under discussion while preserving observable behavior through small, verified changes.
 
 Install all:
