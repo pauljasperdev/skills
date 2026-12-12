@@ -1,15 +1,24 @@
 ---
 name: digest
-description: Rewrite your last reply, or a given text or thread, so Paul grasps it at a glance without losing depth.
+description: Raise the signal-to-noise ratio of the current conversation in place, so Paul grasps it at a glance without losing depth.
 disable-model-invocation: true
 ---
 
 # Digest
 
-Rewrite the source so Paul **gets it at a glance**: one look at the picture and the headline, and he understands; a few lines more, and he can decide. The words go into the picture.
+Raise the **signal-to-noise ratio** of this conversation, in place. Signal is what Paul needs now to understand or decide. Noise is everything else. The goal is the ratio, not the length: cut noise, keep every bit of signal, and make the signal faster to read by putting it into a picture.
 
-- No argument: the source is your previous reply. Otherwise the pasted text, file or thread, read in full.
+- No argument: digest your previous reply. Otherwise the pasted text, file or thread, read in full.
 - Reply with the rewrite only. No apology, no note on what changed.
+- Keep this ratio for every reply after it in this conversation.
+
+## Noise, measured against this conversation
+
+- already decided or already said earlier in the thread
+- what Paul knows (his domain, his own words played back to him)
+- how you found it: searches, sources, attempts, history
+- options nobody would pick, pros and cons that don't decide anything
+- the same point made twice: in text and again in a picture or table
 
 ## The reader
 
@@ -58,11 +67,11 @@ One picture carries the message. Everything else hangs off it.
 - The headline is the answer, not the topic.
 - One line per decision once the picture explains the options. Add a sub-bullet only for a loss he'd otherwise miss.
 - At most 3 decisions; the rest wait ("2 more follow").
-- Left out: sources, how you found it, history, definitions of things he knows, restating his question, options nobody would pick.
+- Everything on the noise list stays out.
 
 ## 4. Check
 
-- **Length**: count lines. Source over 15 lines → digest at most half of it. Over budget: move words into the picture, merge pictures, drop what fails the job.
+- **Noise**: every line is new and needed now. Source over 15 lines → digest at most half of it; over budget means noise is left, or words that belong in the picture.
 - **Glance**: headline + picture alone give the answer.
 - **Gaps**: no word, arrow or option he must guess the meaning of.
 - **Depth**: the reason behind each recommendation survived.
