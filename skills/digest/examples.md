@@ -1,66 +1,59 @@
 # Digest examples
 
-Made-up projects. Each pair shows one source and its digest. Match the tracing, the selection and the showing; your forms come from your content.
+Made-up projects. Match the ratio: the digest is a fraction of the source, and the picture does the explaining.
 
-## A decision: where database migrations run
+## A research answer with decisions (source 40 lines → digest 10)
 
-Source:
-
-> **Q2 · Migrations: pipeline or boot?**
-> ```
-> A  CI ──► DB             B  app ──► DB
-> ```
-> - **A, in the pipeline**
->   - ✅ clean separation
->   - ❌ needs network access
-> - **B, on app boot**
->   - ✅ simpler, no infra change
->   - ❌ possible race conditions
->
-> ➡️ **A**
-
-What's wrong: the arrows say nothing, "clean separation" and "race conditions" are adjectives, and nothing shows what happens when a migration fails, which is what decides it.
+Source, summarised: a table of five companies and how they run background jobs, a table of patterns (queues, idempotency keys, retries with backoff, dead-letter queues, cron vs. scheduler), a "what this means for us" table comparing before and after, three decisions each with options and gain/loss, and eight source links.
 
 Digest:
 
 ````
-### 2. Where should database migrations run?
-
-Scenario: a migration fails halfway through a deploy.
+**Teams at scale use a queue with retrying workers. We have the queue; retries and a dead-letter queue are missing.**
 
 ```
-A  in the deploy pipeline
-   CI ──runs migration──► DB   ✗ fails
-   CI ──stops──► deploy never starts
-   app: old version keeps running on the old schema        → nothing down
+request ──enqueues──► queue ──pulls──► worker ──► done ✓
+                        ▲                │ fails
+                        └─ retry 1m · 5m · 30m ┘
+                                         │ 3rd failure
+                                         ▼
+                                  + dead-letter queue ──alerts──► Slack
 
-B  when the app boots
-   new instance ──runs migration──► DB   ✗ fails
-   new instance crashes, restarts, crashes …
-   old instances were already replaced                     → app down
+✓ have: queue, worker      + new: retry, dead-letter
 ```
 
-- **A**
-  - gain: a failed migration stops the deploy; users see nothing
-  - loss: CI needs network access to the DB, one firewall rule
-- **B**
-  - gain: no infra change
-  - loss: a failed migration takes the app down. Two instances booting at once both run it, so it needs a lock
+1. Retries with backoff? ➡️ yes, because a 2-second network blip drops the job today
+2. Dead-letter queue with an alert? ➡️ yes, because failed jobs vanish silently today
+3. Move cron jobs onto the queue? ➡️ later, because the 4 cron jobs haven't failed this year
+````
 
-➡️ **A**. A broken migration should block a release, not take production down.
+## A decision (source 25 lines → digest 11)
+
+Source: two options for where database migrations run, each with ✅/❌ adjectives ("clean separation", "race conditions") and arrows without verbs.
+
+Digest:
+
+````
+**Run migrations in the deploy pipeline: a failed one stops the deploy instead of taking the app down.**
+
+```
+a migration fails halfway:
+
+pipeline   CI ──runs──► DB ✗ ──► deploy stops      old app keeps running   → nothing down
+app boot   new app ──runs──► DB ✗ ──► crash-loop   old app already gone    → app down
+```
+
+1. Migrations in the pipeline? ➡️ yes, because a broken migration should block a release, not production
+   - costs one firewall rule: CI needs network access to the DB
 ````
 
 ## A code change
 
-Source:
-
-> The new `InvoiceService` exposes a method that takes the order's ID and an optional flag for whether a PDF should be rendered. It returns an effect that either succeeds with the invoice record, or fails with a not-found error when the order doesn't exist, or a render error when the PDF step fails. The service depends on the order repository and the PDF renderer, which are provided through layers.
+Source: a paragraph describing a new service's method, its arguments, its errors and its dependencies.
 
 Digest:
 
 ````
-### `InvoiceService` (new)
-
 ```ts
 interface InvoiceService {
   create(orderId: OrderId, opts?: { pdf?: boolean }):
@@ -72,21 +65,15 @@ interface InvoiceService {
 
 ## A status report
 
-Source:
-
-> I looked into the failing deploy. At first I thought the role was missing a permission, so I added `ecr:GetAuthorizationToken`, but that didn't change anything. Then I noticed the workflow uses the cached image tag from the previous run. After switching the tag to the commit SHA the deploy went through on the second attempt. I also noticed that the staging job doesn't run tests, which might be worth looking at later. The PR is #212.
+Source: a paragraph narrating a failed first attempt, the real cause, the fix, a side finding and the PR number.
 
 Digest:
 
 ````
-**CI deploy fixed**, merged in #212.
+**CI deploy fixed** (#212).
 
 ```
 before  build ──pushes──► :latest ──deploy pulls──► cached :latest   ✗ old code ships
-after   build ──pushes──► :<sha>  ──deploy pulls──► :<sha>           ✓ this commit ships
+after   build ──pushes──► :<sha>  ──deploy pulls──► :<sha>           ✓
 ```
-
-- Needs you: nothing.
 ````
-
-What changed: the verdict up front, the cause as a before/after picture with labelled arrows. The dead end and the side finding are left out; he asks if he wants them.

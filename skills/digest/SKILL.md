@@ -6,91 +6,67 @@ disable-model-invocation: true
 
 # Digest
 
-Rewrite the source into a reply Paul can **digest**: he scans it once and understands it fully, with no gaps to fill in and nothing to wade through.
+Rewrite the source so Paul **gets it at a glance**: one look at the picture and the headline, and he understands; a few lines more, and he can decide. The words go into the picture.
 
-- No argument: the source is your previous reply.
-- Pasted text, a file or a thread id: that is the source. Read all of it, including what was rendered.
-- Reply with the rewrite only. No apology, no "you're right", no note on what changed.
+- No argument: the source is your previous reply. Otherwise the pasted text, file or thread, read in full.
+- Reply with the rewrite only. No apology, no note on what changed.
 
 ## The reader
 
-- Engineer. Reads code and diagrams faster than prose about them.
-- Scans: headlines and pictures first, text only where they raise a question.
-- Asks the same questions every time: **what is it, why, what do we gain, what do we lose, how does it work, what breaks?** A digest answers them before he has to.
-- Wants **depth without clutter**. Two ways to fail, equally bad:
-  - **Clutter**: everything you know, in prose, chips, tables of evidence, many items at once. Formatting a dump keeps it a dump.
-  - **Dumbing down**: fewer words with the meaning cut out. A slide with one word on it explains nothing; he has to fill the gaps and spends the same effort.
-- The fix for both is **selection**, then **showing**. Word count follows from those, never the other way round.
+- Engineer. Reads a diagram or code faster than any sentence about it.
+- Knows the domain. Explain only what is new to him in this message.
+- Two failures, equally bad:
+  - **Clutter**: the same content reformatted, every option walked through, tables of evidence, sources, many items.
+  - **Dumbing down**: words cut along with the meaning, so he fills the gaps himself.
+- The cure for both: think it through fully, then show the result in one picture and a few lines.
 
-## 1. Find the job
+## 1. Understand (in your head, not in the reply)
 
-One line: what Paul must know or decide after reading. Examples: "pick where migrations run", "know whether CI is fixed", "understand how a request reaches the database".
+- The job: what Paul must know or decide after reading. One line.
+- Trace the scenario that matters (a change, a failure, a deploy, a request) through each option, with the real names. The trace tells you the answer and the one reason behind it. The reply shows the result of the trace, not the trace itself.
+- Done when you can say the answer and its reason in one sentence each.
 
-Done when you can state it.
+## 2. Draw the one picture
 
-## 2. Trace
+One picture carries the message. Everything else hangs off it.
 
-Pick the **scenario** that matters for the job: the change, failure, deploy or request Paul would worry about. Walk it through the real system, step by step, for each option.
-
-- "I change the catalog API. Where does it deploy first? Who calls it? What breaks if it's wrong?"
-- What happens in that walk is the content. It answers why, gain, loss and how.
-- Done when you can say, for each option, what happens to that scenario in concrete terms, with the names from the system.
-
-## 3. Select
-
-List every point in the source plus what the trace showed. For each, ask: does Paul need it for the job?
-
-- **Keep**: the answer; what each option does to the scenario; the distinctions the choice hinges on (two kinds of things that behave differently stay two kinds); the why behind your recommendation; anything that needs him.
-- **Leave for him to ask**: how you found it, attempts, history, corrections, evidence trails, ids, file and commit references, side findings, defaults with an obvious answer.
-- **Answer what you can.** A finding stays a finding; only choices that are truly his become decisions.
-- **Few things, fully explained.** At most 3 decisions per message, the one that blocks work first; a decision that needs its own scenario picture goes alone. The rest: "n more follow", one line.
-
-Done when every kept point passes "so what for Paul?" and nothing the trace needs was cut.
-
-## 4. Show
-
-Pick the form that costs the least attention for each point:
-
-| Point is about | Show it as |
+| Message is about | Picture |
 |---|---|
-| accounts, services, infra, data flow | ASCII diagram of the real things and what flows between them |
-| a change, deploy or failure path | the scenario drawn step by step, ending in what happens; never a grid |
-| code, an interface, a change | the code itself: the interface, a `// Now` / `// After` pair |
-| numbers, sizes, costs | the numbers, aligned, or a small bar chart |
-| options side by side, colour for good and bad, a UI, more than ASCII carries | HTML rendered in the chat (T3: `html_preview` → `html_render`), with few words in it |
-| steps he takes | numbered, one action each |
-| anything else | short bullets, one fact each |
+| infra, accounts, services | the real things and what flows between them |
+| options | all options in one picture, side by side or as a ladder |
+| a path: change, deploy, failure | the path, ending in the outcome |
+| code, an interface | the code itself |
+| numbers | aligned numbers or a small bar chart |
+| more than ASCII carries, or good/bad in colour | HTML rendered in the chat (T3: `html_preview` → `html_render`), few words in it |
 
-- **Every arrow carries its verb**: `──calls──►`, `──deploys──►`, `──reads──►`. An arrow without one could mean anything.
-- The picture shows what the decision is about: what depends on what, where a change goes, where it breaks. A picture of boxes that doesn't answer the scenario is decoration.
-- A picture earns its place by showing what a sentence can't. When a sentence says it as fast, write the sentence.
-- Names from the codebase or his board, plain labels, readable without a legend. One idea per picture.
-- Code shows the shape: enough that it compiles in his head, without noise lines.
+- Every arrow carries its verb: `──calls──►`, `──deploys──►`.
+- Mark what exists and what's missing or proposed (`✓ have`, `+ new`, `?`) so the picture shows the gap.
+- Real names, plain labels, no legend.
+- A second picture only for a second, separate idea.
 
-## 5. Write
+## 3. Write around it
 
-- **Headline** per item that states the point: the claim, the verdict, or the question he decides. "Background" or "Platform" says nothing.
-- Each item stands on its own: someone who reads only that item understands it.
-- Keep the links between facts: "because", "so", the arrow in the picture. Bullets stripped of them are chopped-up text he has to reassemble.
-- Define a term where it first appears, in a few words.
-- Consequences over adjectives: "staging breaks until prod is redeployed", not "less separated". Write a pro or con only when it is real in this system; an option that clearly loses gets one line saying why.
-- Decisions:
-  - the scenario picture for each option, or one picture side by side
-  - per option: what happens, gain, loss, in his system's terms
-  - ➡️ recommendation, with the reason that the trace showed
-  - numbered, so he can answer "1 A, 2 B"
-- Fragments over sentences. A bullet longer than a line gets a sub-bullet.
+```
+**<answer or verdict, one line>**
 
-## 6. Check
+<the picture>
 
-Read your rewrite as Paul would, then fix and check again:
+1. <decision in his words>? ➡️ <recommendation>, because <the reason from the trace>
+2. …
+```
 
-- **Scenario**: walk his scenario through your picture. If the picture can't show where it goes and what breaks, redraw it.
-- **His questions**: what, why, gain, loss, how, what breaks: each answered or plainly irrelevant.
-- **Gaps**: no word, number, arrow or option he must guess the meaning of.
-- **Clutter**: every line serves the job; every picture shows something the text doesn't.
-- **Glance**: headlines and pictures alone give the gist.
+- The headline is the answer, not the topic.
+- One line per decision once the picture explains the options. Add a sub-bullet only for a loss he'd otherwise miss.
+- At most 3 decisions; the rest wait ("2 more follow").
+- Left out: sources, how you found it, history, definitions of things he knows, restating his question, options nobody would pick.
 
-Done when all five pass.
+## 4. Check
+
+- **Length**: count lines. Source over 15 lines → digest at most half of it. Over budget: move words into the picture, merge pictures, drop what fails the job.
+- **Glance**: headline + picture alone give the answer.
+- **Gaps**: no word, arrow or option he must guess the meaning of.
+- **Depth**: the reason behind each recommendation survived.
+
+Done when all four pass.
 
 [examples.md](examples.md) has before/after pairs. Read it before your first rewrite in a session.
