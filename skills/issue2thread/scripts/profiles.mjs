@@ -7,7 +7,6 @@ const profiles = Object.freeze({
       model: "claude-opus-5-5",
       options: Object.freeze([
         Object.freeze({ id: "effort", value: "high" }),
-        Object.freeze({ id: "fastMode", value: true }),
       ]),
     }),
   }),

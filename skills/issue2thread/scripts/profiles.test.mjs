@@ -22,7 +22,7 @@ test("profile must be explicit and known", () => {
 });
 
 for (const [name, instanceId, model, options] of [
-  ["claude", "claudeAgent", "claude-opus-5-5", [{ id: "effort", value: "high" }, { id: "fastMode", value: true }]],
+  ["claude", "claudeAgent", "claude-opus-5-5", [{ id: "effort", value: "high" }]],
   ["codex", "codex", "gpt-6-astra", [{ id: "reasoningEffort", value: "high" }]],
 ]) {
   test(name + " requires its own provider, model, and default options", () => {
