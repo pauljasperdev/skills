@@ -8,7 +8,7 @@ Personal agent skills.
 
 `effect` and `effect-design` live in `konzeptlab/factory`: install them from there with `npx skills add konzeptlab/factory -g --skill effect --skill effect-design`.
 
-`digest` is user-invoked: send `/digest` in a conversation that got noisy, and the agent rewrites the open topic for signal-to-noise: one section per question you asked, expanded where you were lost, shrunk elsewhere. In T3 it renders an HTML page (flows with labelled arrows, today/proposed, coloured diffs, tables, bars) from `template.html`, with only the verdict and decisions in chat; elsewhere it writes markdown with ASCII diagrams. It keeps that standard for the rest of the conversation. `examples.md` holds before/after pairs.
+`digest` is user-invoked: send `/digest` in a conversation that got noisy, and the agent rewrites it as the few bold headlines you need to understand and decide: one per question you asked, one per step of a process, at most 3 decisions with a recommendation. Under a headline sits nothing, or the one artifact it needs (a command, a diff, the code, a flow). In T3, flows and diffs render as an HTML page from `template.html`. It keeps that standard for the rest of the conversation. `examples.md` holds before/after pairs.
 
 `refactor` simplifies the code under discussion while preserving observable behavior through small, verified changes.
 

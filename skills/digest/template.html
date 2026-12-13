@@ -2,30 +2,34 @@
 <html><head><meta charset="utf-8">
 <style>
 /* Digest page kit. Copy this file, keep the <style>, replace the body:
-   one .topic per topic, in Paul's order. Delete the blocks a topic doesn't use. */
+   one .topic per headline: h3 is the claim, then its artifact or nothing. No text under it. */
 .digest{display:flex;flex-direction:column;gap:30px}
-.topic h3{margin:0 0 2px;font-size:15px}
-.answer{margin:0 0 12px;font-size:13px;color:var(--muted-foreground)}
-.lbl{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-foreground)}
+.topic h3{margin:0 0 10px;font-size:15px}
+.topic h3:last-child{margin:0}
+.lbl{margin:0 0 6px;font-size:11px;font-weight:600;color:var(--muted-foreground)}
+code{font-family:var(--font-mono);font-size:12px}
 
-/* flow: node, edge (verb on the arrow), node ... ; one .flow per row */
+/* steps: a process; each step is a headline */
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px;font-weight:600;line-height:1.45}
+.steps pre{font-weight:400}
+.steps li::before{content:counter(s);width:20px;height:20px;border-radius:50%;background:var(--secondary);font-size:11px;font-weight:700;display:grid;place-items:center}
+.steps pre{margin-top:6px}
+
+/* flow: node, edge (verb on the arrow), node ... ; at most 5 nodes per row */
 .flow{display:flex;align-items:center;flex-wrap:wrap;row-gap:10px;margin:4px 0}
-.node{border:1px solid var(--border);background:var(--card);border-radius:var(--radius);padding:6px 10px;font-size:13px;white-space:nowrap}
-.node small{display:block;font-size:11px;color:var(--muted-foreground)}
-.node.new{border:2px dashed var(--primary)}
-.node.ok{border:2px solid var(--success)}
-.node.bad{border:2px solid var(--destructive)}
+.node{background:var(--secondary);border-radius:var(--radius);padding:5px 10px;font-size:13px;white-space:nowrap}
+.node.key{outline:2px solid var(--primary)}          /* the one thing the picture is about */
+.node.bad{outline:2px solid var(--destructive)}
 .node.gone{opacity:.45;text-decoration:line-through}
-.edge{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:0 6px;font-size:11px;color:var(--muted-foreground)}
-.edge i{display:block;width:100%;height:1.5px;margin-top:3px;background:currentColor;position:relative}
-.edge i::after{content:"";position:absolute;right:-1px;top:-4px;border-left:7px solid currentColor;border-top:4.75px solid transparent;border-bottom:4.75px solid transparent}
-.edge.bad{color:var(--destructive)} .edge.ok{color:var(--success)} .edge.new{color:var(--primary)}
+.edge{display:flex;flex-direction:column;align-items:center;min-width:70px;padding:0 6px;font-size:11px;color:var(--muted-foreground)}
+.edge i{display:block;width:100%;height:1px;margin-top:3px;background:currentColor;position:relative}
+.edge i::after{content:"";position:absolute;right:-1px;top:-4px;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
 
 /* today | proposed, or option A | option B */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.side{border:1px solid var(--border);border-radius:var(--radius);padding:12px}
-.side.bad{border-color:var(--destructive)} .side.ok{border-color:var(--success)}
-.compare.stack{grid-template-columns:1fr} /* when a side holds a long flow */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.compare.stack{grid-template-columns:1fr;gap:12px}   /* when a side holds a long flow */
+.compare .lbl.ok{color:var(--success)} .compare .lbl.bad{color:var(--destructive)}
 @media (max-width:560px){.compare{grid-template-columns:1fr}}
 
 /* outcome line under a scenario */
@@ -42,51 +46,46 @@ pre ins{background:color-mix(in srgb,var(--success) 16%,transparent)}
 /* small comparison table */
 table{border-collapse:collapse;font-size:13px;width:100%}
 th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--border)}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}
-td.ok{color:var(--success)} td.bad{color:var(--destructive)}
+th{font-size:11px;font-weight:600;color:var(--muted-foreground)}
 
 /* bar: numbers side by side */
 .bar{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:8px;font-size:13px;margin:3px 0}
-.bar b{display:block;height:12px;border-radius:3px;background:var(--chart-1)}
+.bar b{display:block;height:10px;border-radius:3px;background:var(--chart-1)}
 .bar span:last-child{text-align:right;font-family:var(--font-mono)}
 </style></head>
 <body><div class="digest">
 
 <section class="topic">
-  <h3>Why does the API know about the mailer?</h3>
-  <p class="answer">It shouldn't. The API now only emits an event; the worker owns the mailer.</p>
+  <ol class="steps">
+    <li><div>Merge the fix to <code>main</code></div></li>
+    <li><div>Tag it; CI deploys the tag straight to production:<pre>git tag hotfix-2026-12-13 && git push --tags</pre></div></li>
+  </ol>
+</section>
+
+<section class="topic">
+  <h3>The API stops calling the mailer; it emits OrderPlaced and the worker sends the mail</h3>
   <div class="compare stack">
-    <div class="side bad"><p class="lbl">today</p>
-      <div class="flow"><span class="node">api</span><span class="edge bad">calls<i></i></span><span class="node">mailer.send()</span></div>
+    <div><p class="lbl bad">today</p>
+      <div class="flow"><span class="node">api</span><span class="edge">calls<i></i></span><span class="node bad">mailer.send()</span></div>
     </div>
-    <div class="side ok"><p class="lbl">proposed</p>
-      <div class="flow"><span class="node">api</span><span class="edge">emits<i></i></span><span class="node new">OrderPlaced</span><span class="edge">wakes<i></i></span><span class="node new">worker</span><span class="edge">calls<i></i></span><span class="node">mailer.send()</span></div>
+    <div><p class="lbl ok">proposed</p>
+      <div class="flow"><span class="node">api</span><span class="edge">emits<i></i></span><span class="node key">OrderPlaced</span><span class="edge">wakes<i></i></span><span class="node">worker</span><span class="edge">calls<i></i></span><span class="node">mailer.send()</span></div>
     </div>
   </div>
-  <pre style="margin-top:10px"><span class="file">api/orders.ts</span>
-<del>- await mailer.send(confirmation(order))</del><ins>+ yield* events.publish(OrderPlaced.make({ orderId: order.id }))</ins></pre>
 </section>
 
 <section class="topic">
-  <h3>Where do migrations run?</h3>
-  <p class="answer">In the deploy pipeline: a failed migration stops the deploy instead of taking the app down.</p>
+  <h3>A failed migration in the pipeline stops the deploy; at app boot it takes the app down</h3>
   <div class="compare">
-    <div class="side ok"><p class="lbl">pipeline · migration fails</p>
-      <div class="flow"><span class="node">CI</span><span class="edge">runs<i></i></span><span class="node bad">migration ✗</span></div>
-      <div class="out ok">deploy stops, old app keeps serving</div>
+    <div><p class="lbl ok">pipeline</p>
+      <div class="flow"><span class="node">CI</span><span class="edge">runs<i></i></span><span class="node bad">migration</span></div>
+      <div class="out ok">old app keeps serving</div>
     </div>
-    <div class="side bad"><p class="lbl">app boot · migration fails</p>
-      <div class="flow"><span class="node">new app</span><span class="edge">runs<i></i></span><span class="node bad">migration ✗</span></div>
-      <div class="out bad">crash-loop, old app already gone</div>
+    <div><p class="lbl bad">app boot</p>
+      <div class="flow"><span class="node">new app</span><span class="edge">runs<i></i></span><span class="node bad">migration</span></div>
+      <div class="out bad">app down</div>
     </div>
   </div>
-</section>
-
-<section class="topic">
-  <h3>Is the new build faster?</h3>
-  <p class="answer">Yes, by 9 minutes: mobile builds are skipped when <code>apps/mobile/</code> is untouched.</p>
-  <div class="bar"><span>today</span><b style="width:100%"></b><span>25 min</span></div>
-  <div class="bar"><span>web-only PR</span><b style="width:64%"></b><span>16 min</span></div>
 </section>
 
 </div></body></html>
