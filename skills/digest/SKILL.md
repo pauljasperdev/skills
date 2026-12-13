@@ -40,19 +40,37 @@ One section per topic. Separate topics never share a picture.
 
 | Topic is | Show it as |
 |---|---|
-| a code change | the diff or a `// Now` / `// After` pair, trimmed to the lines that matter |
+| a code change | the diff, trimmed to the lines that matter |
 | an interface, a type, a config | the code itself |
-| wiring: infra, CI jobs, services, data flow | ASCII diagram of the real things; `today` / `proposed` side by side when it changes |
-| what something is | one line: what it does, why it exists; plus its code or its place in a diagram |
+| wiring: infra, CI jobs, services, data flow | a flow of the real things; `today` / `proposed` side by side when it changes |
+| a scenario: a failure, a request, a deploy | the flow it takes, with the outcome marked ✓ or ✗ |
+| what something is | one line: what it does, why it exists; plus its code or its place in a flow |
 | a comparison | a small table, a few words per cell |
-| numbers | aligned numbers or a small bar chart |
-| more than ASCII carries, or good/bad in colour | HTML rendered in the chat (T3: `html_preview` → `html_render`), few words in it |
+| numbers | bars |
 
-- Every arrow carries its verb: `──calls──►`, `──deploys──►`.
+- Every arrow carries its verb: `calls`, `deploys`, `emits`.
+- Colour means one thing: red breaks or goes away, green works, dashed blue is new.
 - Real names, plain labels, readable without a legend.
 - The picture or code carries the explanation; text adds only what they can't show.
 
 ## 3. Write
+
+**In T3 (`html_render` available), the digest is an HTML page.** Every flow, comparison, diff and bar goes in it, never as ASCII in chat.
+
+1. Copy [template.html](template.html) to the scratchpad. Keep its `<style>`; it has the blocks: `.flow`, `.compare`, `.out`, `pre` with `del`/`ins`, `table`, `.bar`.
+2. One `<section class="topic">` per topic, in his order: `h3` his question, `.answer` one line, then its picture or diff.
+3. `html_preview`, look at the image, fix what wraps or overlaps; then `html_render` with its `contentHeight`.
+4. Chat reply below the page:
+
+```
+**<the overall answer, one line>**
+
+1. <decision>? ➡️ <recommendation>, because <reason>
+```
+
+Code he will copy (a command, a config block) goes in the chat reply as a code block.
+
+**Elsewhere**, the digest is markdown: the same sections, flows as ASCII diagrams (`──calls──►`), code and diffs as code blocks.
 
 ```
 **<the overall answer, one line>**
@@ -75,7 +93,7 @@ One section per topic. Separate topics never share a picture.
 - **Questions**: every one he asked is answered in its own section.
 - **Confusion**: every spot he didn't understand is now explained and shown.
 - **Noise**: every line is new and needed now.
-- **Glance**: headlines plus pictures give the gist.
+- **Glance**: headlines plus pictures give the gist; in T3, every picture is in the page.
 - **Gaps**: no word, arrow, name or option he must guess the meaning of.
 
 Done when all five pass.

@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* Digest page kit. Copy this file, keep the <style>, replace the body:
+   one .topic per topic, in Paul's order. Delete the blocks a topic doesn't use. */
+.digest{display:flex;flex-direction:column;gap:30px}
+.topic h3{margin:0 0 2px;font-size:15px}
+.answer{margin:0 0 12px;font-size:13px;color:var(--muted-foreground)}
+.lbl{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-foreground)}
+
+/* flow: node, edge (verb on the arrow), node ... ; one .flow per row */
+.flow{display:flex;align-items:center;flex-wrap:wrap;row-gap:10px;margin:4px 0}
+.node{border:1px solid var(--border);background:var(--card);border-radius:var(--radius);padding:6px 10px;font-size:13px;white-space:nowrap}
+.node small{display:block;font-size:11px;color:var(--muted-foreground)}
+.node.new{border:2px dashed var(--primary)}
+.node.ok{border:2px solid var(--success)}
+.node.bad{border:2px solid var(--destructive)}
+.node.gone{opacity:.45;text-decoration:line-through}
+.edge{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:0 6px;font-size:11px;color:var(--muted-foreground)}
+.edge i{display:block;width:100%;height:1.5px;margin-top:3px;background:currentColor;position:relative}
+.edge i::after{content:"";position:absolute;right:-1px;top:-4px;border-left:7px solid currentColor;border-top:4.75px solid transparent;border-bottom:4.75px solid transparent}
+.edge.bad{color:var(--destructive)} .edge.ok{color:var(--success)} .edge.new{color:var(--primary)}
+
+/* today | proposed, or option A | option B */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.side{border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+.side.bad{border-color:var(--destructive)} .side.ok{border-color:var(--success)}
+.compare.stack{grid-template-columns:1fr} /* when a side holds a long flow */
+@media (max-width:560px){.compare{grid-template-columns:1fr}}
+
+/* outcome line under a scenario */
+.out{font-size:13px;margin-top:6px}
+.out.ok::before{content:"✓ ";color:var(--success)} .out.bad::before{content:"✗ ";color:var(--destructive)}
+
+/* code and diffs */
+pre{margin:0;padding:10px 12px;background:var(--code-background);border-radius:var(--radius);font:12px/1.55 var(--font-mono);white-space:pre;overflow-x:auto}
+pre .file{color:var(--muted-foreground)}
+pre del,pre ins{display:block;text-decoration:none;margin:0 -12px;padding:0 12px}
+pre del{background:color-mix(in srgb,var(--destructive) 16%,transparent)}
+pre ins{background:color-mix(in srgb,var(--success) 16%,transparent)}
+
+/* small comparison table */
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--border)}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}
+td.ok{color:var(--success)} td.bad{color:var(--destructive)}
+
+/* bar: numbers side by side */
+.bar{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:8px;font-size:13px;margin:3px 0}
+.bar b{display:block;height:12px;border-radius:3px;background:var(--chart-1)}
+.bar span:last-child{text-align:right;font-family:var(--font-mono)}
+</style></head>
+<body><div class="digest">
+
+<section class="topic">
+  <h3>Why does the API know about the mailer?</h3>
+  <p class="answer">It shouldn't. The API now only emits an event; the worker owns the mailer.</p>
+  <div class="compare stack">
+    <div class="side bad"><p class="lbl">today</p>
+      <div class="flow"><span class="node">api</span><span class="edge bad">calls<i></i></span><span class="node">mailer.send()</span></div>
+    </div>
+    <div class="side ok"><p class="lbl">proposed</p>
+      <div class="flow"><span class="node">api</span><span class="edge">emits<i></i></span><span class="node new">OrderPlaced</span><span class="edge">wakes<i></i></span><span class="node new">worker</span><span class="edge">calls<i></i></span><span class="node">mailer.send()</span></div>
+    </div>
+  </div>
+  <pre style="margin-top:10px"><span class="file">api/orders.ts</span>
+<del>- await mailer.send(confirmation(order))</del><ins>+ yield* events.publish(OrderPlaced.make({ orderId: order.id }))</ins></pre>
+</section>
+
+<section class="topic">
+  <h3>Where do migrations run?</h3>
+  <p class="answer">In the deploy pipeline: a failed migration stops the deploy instead of taking the app down.</p>
+  <div class="compare">
+    <div class="side ok"><p class="lbl">pipeline · migration fails</p>
+      <div class="flow"><span class="node">CI</span><span class="edge">runs<i></i></span><span class="node bad">migration ✗</span></div>
+      <div class="out ok">deploy stops, old app keeps serving</div>
+    </div>
+    <div class="side bad"><p class="lbl">app boot · migration fails</p>
+      <div class="flow"><span class="node">new app</span><span class="edge">runs<i></i></span><span class="node bad">migration ✗</span></div>
+      <div class="out bad">crash-loop, old app already gone</div>
+    </div>
+  </div>
+</section>
+
+<section class="topic">
+  <h3>Is the new build faster?</h3>
+  <p class="answer">Yes, by 9 minutes: mobile builds are skipped when <code>apps/mobile/</code> is untouched.</p>
+  <div class="bar"><span>today</span><b style="width:100%"></b><span>25 min</span></div>
+  <div class="bar"><span>web-only PR</span><b style="width:64%"></b><span>16 min</span></div>
+</section>
+
+</div></body></html>

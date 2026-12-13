@@ -2,6 +2,8 @@
 
 Made-up projects. Each digest answers what was asked, shrinks what wasn't, and lets code and pictures do the explaining.
 
+Shown here as markdown. In T3 every picture and diff below goes in the HTML page instead; [template.html](template.html) renders the mailer question, the migrations decision and a bar chart.
+
 ## A research answer with decisions (source 40 lines → digest 10)
 
 Source, summarised: a table of five companies and how they run background jobs, a table of patterns (queues, idempotency keys, retries with backoff, dead-letter queues, cron vs. scheduler), a "what this means for us" table comparing before and after, three decisions each with options and gain/loss, and eight source links.
