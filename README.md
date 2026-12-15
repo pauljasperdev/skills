@@ -2,7 +2,7 @@
 
 Personal agent skills.
 
-`implement` builds an authorized feature, fix, or handoff with minimal, maintainable code and verified behavior. It uses the installed `codebase-design` skill for design decisions and `effect` with `effect-design` for Effect v4 work; it does not introduce Effect into other projects. `improve` is a fresh-eyes second pass after implementation: it re-solves the problem, cuts what the solution doesn't need, proposes cuts that change agreed behavior, runs the `effect` cold review on Effect diffs, and hints at `audit-effect` for Effect mismatches that recur beyond the change. `build` runs both in one go: `implement`, then `improve`; it reads them as sibling files, so install all three together.
+`implement` builds an authorized feature, fix, or handoff with minimal, maintainable code and verified behavior. It uses the installed `codebase-design` skill for design decisions, `tdd` to build test-first, and `effect` with `effect-design` for Effect v4 work; it does not introduce Effect into other projects. `improve` is a fresh-eyes second pass after implementation: it re-solves the problem, cuts what the solution doesn't need, proposes cuts that change agreed behavior, runs the `effect` cold review on Effect diffs, and hints at `audit-effect` for Effect mismatches that recur beyond the change. `build` runs both in one go: `implement`, then `improve`; it reads them as sibling files, so install all three together.
 
 `subagents` lists the models a subagent can run on and what each suits. `implement`, `improve` and `examine-work` point to it, so install it with them.
 
