@@ -43,8 +43,12 @@ Build exactly what was asked. Minimal code, verified. Every line is a liability.
 
 ## 4. Build
 
-- Real runtime path, small working increments
-- Tests for requested behavior and failure cases; reproduce bugs first
+- Real runtime path, vertical slices: one failing test → minimal code to pass → next
+- Red before green: watch each test fail for the expected reason; bug → failing repro first
+- Tests cover requested behavior and failure cases, through public interfaces named in the contract; unclear → `$codebase-design`, then ask
+- Expected values from an independent source (literal, worked example, spec), not recomputed the way the code does
+- Mock only system boundaries (external APIs, time, randomness), shaped from their real docs or types
+- No sensible test (visual UI, config, glue) → build it, prove it in Verify
 - Keep validation, error handling, compatibility, existing tests
 - No adjacent cleanup or unrelated fixes
 - Docs: `$writing-for-agents`; update existing docs, non-obvious only, link to source
@@ -64,6 +68,7 @@ Build exactly what was asked. Minimal code, verified. Every line is a liability.
   - details leaking across interfaces (storage, vendor types, config, env, internal errors)
   - dependency direction, reaching into internals
   - rule or constant owned twice
+  - tests coupled to internals, tautological, or mocking own modules
   - Effect diff: `$effect` cold review
 - Fix valid findings; rejected → keep the refuting source
 - Repeat with a fresh subagent until clean
