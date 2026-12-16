@@ -33,16 +33,17 @@ The board contract (frames, IDs, board status, tables, the stop rule, reads, wri
 
 ## 2. Read the board
 
-- Full-board read per BOARD.md (Writes and reads): text, code twins, picture twins, connectors
+- Full-board read per BOARD.md (Writes and reads): text, code, picture twins; each map through `python3 -I ../miro-spec/scripts/mapparse.py`
 - Index by ID: each story, each example (Title, story, seam), each module, interface item and data change (owning module), Terms with Code names, Out of scope
 - Done: nothing on the board unread; every S, E, M, I, C indexed
 
 ## 3. Slice
 
 - **Tracer bullets**: each ticket a thin end-to-end path through every module it needs, one fresh session
-- New area → first ticket is the thinnest path through the Module map, real interfaces wired
+- A ticket = a path along changed elements of the Change map, screen to store; new area → the first is the thinnest, real interfaces wired
 - **Verifiable alone**: each criterion's Given is reachable from the ticket plus its blockers; each code change has a criterion that observes it; never a test-only or interface-only ticket
-- **Blocker edges**: each names the outcome or interface the blocked ticket needs; a shared interface is built by the first slice that uses it end to end. Not an edge: release order; a shared small error or type (whichever lands first adds it; the other adds it if missing). Prefer a wide frontier
+- **Blocker edges**: each follows a Change map arrow from the blocked ticket's elements into one the blocker creates or changes, or the shared-interface rule: a shared interface is built by the first slice that uses it end to end; each names the outcome or interface the blocked ticket needs. Not an edge: release order; a shared small error or type (whichever lands first adds it; the other adds it if missing). Prefer a wide frontier
+- A `moves` arrow → a prefactor ticket, blocking the slices whose path crosses the moved code
 - Coverage, counted per ID:
   - every E in exactly one ticket's criteria
   - every S reached through its examples
@@ -82,7 +83,7 @@ Real gap or conflict → comment the question here naming its owner (<name>, dec
 
 ## Implementation
 
-Owning module: <module>; uses <modules> (direction per Module map)
+Owning module: <module>; uses <modules> (direction per Change map)
 
 ```<lang>
 <only the lines of the interface items this slice introduces or changes; board IDs stripped from comments>
