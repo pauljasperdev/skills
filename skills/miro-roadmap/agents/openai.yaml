@@ -1,0 +1,7 @@
+interface:
+  display_name: "Miro Roadmap"
+  short_description: "Grill the deciders into a Now / Next / Later roadmap on one Miro board"
+  default_prompt: "Use $miro-roadmap on the product or Miro board in my prompt: gather today's facts from the repo and tracker, grill the roadmap owner on each candidate's outcome, value, effort and dependencies, place them in Now, Next and Later within capacity, and tell me what is still open and who decides it."
+
+policy:
+  allow_implicit_invocation: false
