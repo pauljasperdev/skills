@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* Walkthrough kit: one concrete case, one new idea per .step. Copy the file, replace the steps.
+   Keep the picture in place from step to step and change one thing in it; mark that thing .key. */
+.step{display:none;min-height:300px}
+.step.on{display:block}
+.all .step{display:block;min-height:0;margin-bottom:34px} /* preview only: <body class="all"> */
+h3{margin:0 0 6px;font-size:20px}
+.say{margin:0 0 26px;font-size:15px;line-height:1.45;color:var(--muted-foreground);max-width:60ch}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0}
+.box{background:var(--secondary);border-radius:var(--radius);padding:10px 14px;font-size:15px}
+.box.key{outline:2px solid var(--primary)}
+.box.bad{outline:2px solid var(--destructive)}
+.box small{display:block;font-size:12px;color:var(--muted-foreground)}
+.stack{display:flex;flex-direction:column;gap:8px}            /* one thing leads to two */
+.lane{font-size:13px;font-weight:600;min-width:100px}         /* names a row when rows are compared */
+.arrow{font-size:13px;color:var(--muted-foreground)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+button{font:600 14px var(--font-sans);padding:9px 16px;border:0;border-radius:var(--radius);background:var(--primary);color:var(--primary-foreground);cursor:pointer}
+button:disabled{opacity:.3;cursor:default}
+#n{font-size:13px;color:var(--muted-foreground)}
+</style></head>
+<body>
+
+<section class="step">
+  <h3>Anna orders a lamp</h3>
+  <p class="say">Today we store one thing about her order: its last state.</p>
+  <div class="row"><span class="box key">order 17 · paid</span></div>
+</section>
+
+<section class="step">
+  <h3>She says she never paid</h3>
+  <p class="say">The last state can't tell us what happened before it.</p>
+  <div class="row"><span class="box bad">order 17 · paid</span><span class="arrow">when? by whom?</span></div>
+</section>
+
+<section class="step">
+  <h3>So we store every step</h3>
+  <p class="say">Nothing is overwritten. The answer is in the list.</p>
+  <div class="row"><span class="box">14:00 ordered</span><span class="arrow">→</span><span class="box key">14:02 paid by card</span><span class="arrow">→</span><span class="box">15:30 shipped</span></div>
+</section>
+
+<section class="step">
+  <h3>That list is the event log</h3>
+  <p class="say">"Paid" is now something we work out from the list, not something we store.</p>
+  <div class="row"><span class="box key">14:00 ordered → 14:02 paid → 15:30 shipped</span><span class="arrow">adds up to →</span><span class="box">order 17 · shipped</span></div>
+</section>
+
+<div class="nav"><button id="b">Back</button><span id="n"></span><button id="f">Next</button></div>
+<script>
+const s=[...document.querySelectorAll('.step')],b=document.getElementById('b'),f=document.getElementById('f');let i=0;
+function go(d){i=Math.max(0,Math.min(s.length-1,i+d));s.forEach((e,k)=>e.classList.toggle('on',k===i));
+document.getElementById('n').textContent=(i+1)+' of '+s.length;b.disabled=i===0;f.disabled=i===s.length-1}
+b.onclick=()=>go(-1);f.onclick=()=>go(1);onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};go(0)
+</script>
+</body></html>

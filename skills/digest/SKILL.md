@@ -1,72 +1,73 @@
 ---
 name: digest
-description: Rewrite the current conversation as the few headlines Paul needs to understand and decide, each with its proof, and nothing else.
+description: Rewrite the current conversation down to the critical information, shown instead of described, so Paul grasps it in one look.
 disable-model-invocation: true
 ---
 
 # Digest
 
-A digest is **the few headlines Paul needs to understand and decide**. Each headline stands alone; under it sits nothing, or the one artifact that proves it. Everything else is noise, however true.
+**Less information, more critical information.** A digest is made by choosing facts, not by formatting them. The same facts in bold, in bullets or in boxes are the same wall of text.
 
-- Source: the conversation's open topic. Work from the full material (the replies, the code, the diff, his questions), never from an earlier digest.
-- A text, file or thread given as argument: that is the source, read in full.
-- Reply with the digest only. No apology, no note on what changed.
-- Keep this standard for every reply after it in this conversation.
-- "Cluttered", "too long", "don't get it" from him: fewer headlines, sharper headlines. Never a stub that drops the answer.
+- Source: the open topic, from the full material (replies, code, diff, his questions), never from an earlier digest. A file, text or thread given as argument is the source instead.
+- Reply with the digest only. Keep this standard for the rest of the conversation.
 
-## The headline
+## 1. Choose
 
-One line, bold, a full claim he can act on without reading anything else.
+Name what Paul is trying to do right now: decide something, do something, or understand something. Then test every fact:
 
-| Label (not a headline) | Headline |
+> If he never read this, would he decide, do or understand it wrong?
+
+No → delete it. Most true, correct, hard-won facts fail: what you did and how, what passed, what stays the same, edge cases, settings, sources, what comes later.
+
+Done when you can say the **one thing** he must know in a short sentence, and the two or three facts it rests on.
+
+## 2. Start where he is
+
+He reads only this message. Use the words he used; say what a new thing is the first time it appears. Use one concrete case (this patient, this login, this command) instead of the general rule.
+
+Short and unclear is as bad as long: cut facts, never the words that make a fact understandable.
+
+## 3. Show the one thing
+
+| He wants to | Show |
 |---|---|
-| Rotation | **A changed value reaches running functions only when AWS replaces them** |
-| Option B | **Run migrations in the pipeline: a failed one stops the deploy, not the app** |
-| Why step 3 first | **Set all values before anyone logs in, or the queue functions stay broken** |
+| decide | what happens with each choice, in one concrete case |
+| do it | the numbered steps with the commands |
+| judge code | the diff or the interface, only the lines that matter |
+| see how it connects | one flow: real names, a verb on every arrow, at most 5 boxes |
+| understand something new | a walkthrough: one case, one new idea per step, starting from what he knows |
 
-## What gets a headline
+In T3 (`html_render` available):
+- flow, diff, comparison: copy [template.html](template.html)
+- walkthrough: copy [walk.html](walk.html), a click-through
 
-- the answer to each question he asked, in his order
-- each step of a process he asked about
-- each decision he makes now, at most 3: `1. <decision>? ➡️ <recommendation>, because <reason>`
+Look at it with `html_preview` before `html_render`; add `class="all"` to the `<body>` of a walkthrough to see every step at once, and remove it again. Elsewhere: ASCII and code blocks.
 
-Nothing else gets one: no context, background, caveats, related facts, open gaps, future work, earlier open items. They wait until he asks.
+He wants to understand and decide: show the understanding, put the decision in the chat.
 
-## Under a headline
+## 4. Write
 
-Nothing, or the one artifact the headline can't stand without:
+```
+**<title: the one thing, at most 8 words>**
 
-| Headline is about | Artifact |
-|---|---|
-| a command he runs | the command |
-| a code change | the diff, trimmed to the lines that matter |
-| an interface, a type, a config | the code itself |
-| wiring that changes, or a failure path | a flow: today / proposed, or the path with ✓ / ✗ |
-| a comparison he decides on | a small table, a few words per cell |
+<the picture, code or steps>
 
-Never text under a headline: no sub-bullets, descriptions, notes, parentheses, `⚠️` lines. A fact worth a line is a headline or it goes.
+<only what the picture can't say: at most 3 plain sentences, 15 words each>
 
-Pictures:
-- Every arrow carries its verb: `calls`, `deploys`, `emits`.
-- At most 5 boxes in a row; one marked box: what the picture is about, or what breaks.
-- Real names, plain labels, readable without a legend.
+1. <decision>? ➡️ <recommendation>, because <reason>
+```
 
-## Steps
+- **Bold is the title, nothing else.** Several separate questions from him: one such block each.
+- **A decision is something only he can settle**, because both answers are reasonable. None to make: no list. An obvious next step that needs his go (commit, push, deploy) is one plain line: `Next: merge dev into the PR. Go?`
+- With a page, the title and picture live in the page. The chat holds only what the page can't say, the decision and the `Next:` line.
+- He asked for something that can't work: one sentence says so, with what does it instead.
 
-1. **Understand, in your head.** Work out each answer and the one reason behind it; trace the scenario that matters through the real system.
-2. **Write the headlines.** Done when each question has its answer headline and each decision its line.
-3. **Attach artifacts** only where a headline can't stand without one.
-4. **Cut.** Delete every line he didn't ask for and doesn't decide on. Delete every line that explains another line.
-5. **Render.**
-   - In T3 (`html_render` available) and a headline carries a flow or diff: copy [template.html](template.html) to the scratchpad, one `.topic` per headline with its artifact, `html_preview`, fix what wraps, `html_render` with its `contentHeight`. The chat reply under it: the decisions.
-   - Otherwise markdown in chat; flows as ASCII (`──calls──►`).
+## 5. Check
 
-## Check
+Read it as Paul, cold:
 
-- **Headlines**: reading only the bold lines, he understands and can decide.
-- **Nothing else**: no line in the digest is neither a headline, an artifact nor a decision.
-- **Questions**: every question he asked has its headline.
+- **Critical**: take any sentence out; he'd miss it. Otherwise it stays out.
+- **Clear**: he needs nothing above this message to follow it.
+- **Shown**: cover the text; the picture, code or steps still carry the one thing.
 
-Done when all three pass.
-
-[examples.md](examples.md) has before/after pairs. Read it before your first digest in a session.
+[examples.md](examples.md) shows real failures and their fix. Read it before your first digest in a session.

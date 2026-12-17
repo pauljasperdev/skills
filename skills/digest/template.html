@@ -1,17 +1,17 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-/* Digest page kit. Copy this file, keep the <style>, replace the body:
-   one .topic per headline: h3 is the claim, then its artifact or nothing. No text under it. */
+/* Digest page kit. Copy this file, keep the <style>, replace the body.
+   One .topic per question he asked, usually one: h3 is the title (at most 8 words), then its picture, steps or diff. */
 .digest{display:flex;flex-direction:column;gap:30px}
 .topic h3{margin:0 0 10px;font-size:15px}
 .topic h3:last-child{margin:0}
 .lbl{margin:0 0 6px;font-size:11px;font-weight:600;color:var(--muted-foreground)}
 code{font-family:var(--font-mono);font-size:12px}
 
-/* steps: a process; each step is a headline */
+/* steps: a process he follows */
 .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px;font-weight:600;line-height:1.45}
+.steps li{counter-increment:s;display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px;line-height:1.45}
 .steps pre{font-weight:400}
 .steps li::before{content:counter(s);width:20px;height:20px;border-radius:50%;background:var(--secondary);font-size:11px;font-weight:700;display:grid;place-items:center}
 .steps pre{margin-top:6px}
@@ -56,14 +56,15 @@ th{font-size:11px;font-weight:600;color:var(--muted-foreground)}
 <body><div class="digest">
 
 <section class="topic">
+  <h3>Tag the fix; CI ships it</h3>
   <ol class="steps">
     <li><div>Merge the fix to <code>main</code></div></li>
-    <li><div>Tag it; CI deploys the tag straight to production:<pre>git tag hotfix-2026-12-13 && git push --tags</pre></div></li>
+    <li><div>Tag it:<pre>git tag hotfix-2026-12-13 && git push --tags</pre></div></li>
   </ol>
 </section>
 
 <section class="topic">
-  <h3>The API stops calling the mailer; it emits OrderPlaced and the worker sends the mail</h3>
+  <h3>The worker sends the mail, not the API</h3>
   <div class="compare stack">
     <div><p class="lbl bad">today</p>
       <div class="flow"><span class="node">api</span><span class="edge">calls<i></i></span><span class="node bad">mailer.send()</span></div>
@@ -75,7 +76,7 @@ th{font-size:11px;font-weight:600;color:var(--muted-foreground)}
 </section>
 
 <section class="topic">
-  <h3>A failed migration in the pipeline stops the deploy; at app boot it takes the app down</h3>
+  <h3>Run migrations before the deploy</h3>
   <div class="compare">
     <div><p class="lbl ok">pipeline</p>
       <div class="flow"><span class="node">CI</span><span class="edge">runs<i></i></span><span class="node bad">migration</span></div>
