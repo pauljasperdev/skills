@@ -1,6 +1,7 @@
 ---
 name: to-tickets
 description: Turn a conversation, plan, or milestone brainstorm into tickets in the repo's issue tracker that show what to build through the user story, the outcome, the user's own decisions, and the resources they gave. Use whenever drafting, filing, or editing tickets or issues.
+disable-model-invocation: true
 ---
 
 # To Tickets
@@ -8,8 +9,6 @@ description: Turn a conversation, plan, or milestone brainstorm into tickets in 
 Ticket = **intent**: what to build, seen from the user's side. The implementer owns the how, reads the code when they build, and reads every line as a requirement.
 
 No code state in a ticket: what the code does today, which libraries, services, or limits it has. It is stale by the time the ticket is built, and the implementer reads the code anyway.
-
-Source is a Miro spec board (from `/miro-spec`) → this skill files nothing; tell the user to run `/miro-tickets <board>`.
 
 ## Provenance
 
