@@ -1,142 +1,137 @@
 ---
 name: miro-spec
-description: Grill the people behind a feature, technical or not, and write the whole spec onto one Miro board as decisions land, until it is ready for /miro-tickets.
+description: Interview the people behind a feature or an infra change, then write the spec onto one Miro board once per phase, until it is ready for /miro-tickets.
 disable-model-invocation: true
 ---
 
 # Miro Spec
 
-The board **is** the spec: behaviour and design on one Miro board, no second copy. You grill and find facts; humans decide; the board fills as answers land. After `/miro-tickets`, AFK agents build from it and nobody looks again until pre-merge: the bar is an implementer who never has to ask.
+The Miro board **is** the spec: what gets built and how its modules meet, so agents build `/miro-tickets`' GitHub issues AFK without asking. You find facts and draw; humans decide. The interview runs on the **log**; the Miro board is written once at the end of each phase (Draw also writes its maps first, for the human to confirm there); everything downstream reads only the Miro board.
 
-- The board contract: frames, IDs, marks, tables, the stop rule, async input, privacy, Miro calls → [BOARD.md](BOARD.md)
-- What to ask per part → [GRILL.md](GRILL.md)
+**After a context compaction**: re-read this file and BOARD.md, then log.md; say in one line which phase and step you are in before the next action. The log and the Miro board are the state; a rule carried in the summary never overrides this file.
+
+- Miro board contract: layout, frames, IDs, marks, maps, stop rule, Miro calls → [BOARD.md](BOARD.md)
+- How to ask, and what per part → [GRILL.md](GRILL.md); read it before the first question
+
+## Flow
+
+```
+0 Open       Miro board header, log folder, kind
+1 Facts      subagents, silent                          → facts.md (sources live here, never on the canvas)
+2 Interview  problem, goal + appetite, shape as picture → log.md, ≤8 per message        → Miro
+3 Draw       today → target / change map, ONE agent     → Miro; the human confirms the picture;
+             then stories + examples / checks along it  → Miro
+4 Design     interfaces as ts, reviewed with $codebase-design (+ $effect-design), typechecked as stubs → Miro
+5 Check      AFK review, readiness check                → /miro-tickets reads only Miro → GitHub issues
+```
+
+## Kind and parts
+
+**Feature**: someone sees or does something new. **Infra**: topology, deployment, migration, a program of stages; no screen changes. Mixed → feature parts plus the infra drawings.
+
+| Part | Kind | Phase | Done |
+|---|---|---|---|
+| Problem | both | 2 | one concrete case today: feature, from a user's day ("Mon Lenz finds Kim's letters only in the department list"); infra, what can't be done ("rc.4 can't reach staging: no stack, no role") |
+| Goal | both | 2 | ≤5 lines false today, true after, each a result, never the mechanism; what keeps working; appetite in days or weeks |
+| Shape | both | 2 | 2–3 shapes shown side by side as pictures with cost; a human picked one (Decided); the others Out of scope. Feature: fat-marker change on today's boxes. Infra: topology or stages, what runs where per environment and how a release moves |
+| Today | both | 3 | Today map confirmed by the technical person: no writer, reader or exit missing; feature: Today flow too |
+| Change | both | 3 | Change map: Today map copied, every element marked, arrows follow the repo's layering, every rule one owning node; feature: Target flow; infra: the Deployment frame, per environment; a human confirmed it |
+| Stories | feature | 3 | every role, human or machine, acting on the Change map has a story along the Target flow, or an Out of scope line |
+| Examples | feature | 3 | per story the happy path + ≤2–3 edges that change the build; each Given reachable on the Target flow; each a seam |
+| Pictures | feature | 3 | every new or changed screen state an example names: after-state, screen anatomy (region → component) |
+| Stages | infra | 3 | each shippable stage: what runs where after it, what keeps working, how it rolls back |
+| Checks | infra | 3 | per stage the observable checks (when → then) + ≤2–3 failures that change the build; each a seam |
+| Interfaces | both | 4 | step 4's Done |
+| Data | both | 4 | every new or changed store: owner, shape, migration of existing data, deletion; or Decided "no stored change" |
+| Terms | both | any | every new UI word and code name has one row; glossary words used as defined |
+| Out of scope | both | any | every adjacent idea raised sits in a story, a stage or here |
+
+A risk becomes a Decided row (handle, cut, accept) or an Open row the moment it shows.
 
 ## Who supplies what
 
-| Kind | Who | On the board |
+| Kind | Who | Recorded as |
 |---|---|---|
-| **Decision** | a human, answering one specific question or shown item; below the stop rule (BOARD.md), you | its frame + a Decided row: decision, who, date, quote where wording matters |
-| **Fact** | you, via subagents: repo, docs, web | the frame it bears on, with its source |
-| **Proposal** | you, subagents, prototypes, other boards and issues, unsigned async input | its frame, marked Proposal, until a human accepts it |
-| **Question** | anyone; the person present can't decide it | Open: question, owner (a named person), kind, Blocks |
+| **Decision** | a human, answering one specific item; below the stop rule (BOARD.md), you, Who `agent`, for veto | log D row: ID, decision, who, date, quote |
+| **Fact** | you, via subagents: repo, docs, web | facts.md line with its source; on the Miro board only as drawn content |
+| **Proposal** | you, subagents, outside sources, unsigned notes | Proposal mark (BOARD.md) until a human accepts it |
+| **Question** | every question you ask | log Q row: question, owner, what it unblocks; answered → the D row cites it; open at phase end → Open with an owner |
 
-- Facts are yours to look up; humans get only the decisions the stop rule lets through
-- "Yes" to a question → its recommended answer, as worded, is decided
-- "Looks good" to a summary or a whole frame → decides nothing; ask item by item
-- "You decide" → show your concrete proposal, ask "yes to this?"
-- A non-technical "yes" to a technical item, or a technical "yes" to behaviour they may not decide → Open with the right owner
-- A change that contradicts an earlier decision → ask its author, or Open with them as owner
+- A no → D row `Rejected: <what>, because <why>`; every subagent brief carries all Rejected rows
+- A stated human rule ("all clinics deploy in sync") → D row in their words; a conflict with it is your design problem inside the rule, asked at most once
+- "The owner handles it" → D row `<topic>: <owner> handles`; never asked again
+- A change that contradicts a D row → ask its author once, both texts shown; yes → new row `Replaces: D3`
+- Code contradicts a human → ask at once, both sides in words
+- Reply rules ("ok", "you decide", "what?"): GRILL.md
 
-## 1. Open the board
+## Phase end
 
-- Board link given → **resume**: full-board read per BOARD.md (Writes and reads); handle every comment, hotspot and note per BOARD.md (Async input)
-- Else **new**: create the board per BOARD.md (Create a board); header: title, one-line goal, board status Drafting, repo; people and parent `to ask` until the first round
-- Resources (issues, other boards, docs, screenshots): read; link from the header; their content is proposals until a human confirms it here; screenshots and patients per BOARD.md (Privacy)
-- Done: board open, header current, Open read
+Each phase ends the same way: one agent writes that phase's frames plus the log rows so far to the Miro board, in the background, per BOARD.md (Writes and reads); each changed frame read back per BOARD.md (Before a link); then one message: frame links, your agent rows for veto, the next phase.
 
-## 2. Find today's facts
+## 0. Open
 
-- Subagents (`$subagents`), in parallel, before the first round; every node, arrow and field with its source (`path:line`):
-  - **Today map**: C4 container + components of this area: modules, screens, stores; **every** writer, reader and exit of the data it touches: request handlers, jobs, AI, imports, clipboard, export; similar features, tests
-  - **Data anatomy**: one real record's shape (invented values); the existing state machine: statuses, transitions, who may fire each
-  - where the thing is **not** shown or possible today
-  - the repo's glossary and layering rules (`AGENTS.md`, `GLOSSARY.md`, the docs they point to)
-  - the resources from step 1
-- Sources in order: repo → pinned library source (`.repos/<lib>`, `node_modules/<lib>`) → library docs → web; memory and nearby code are leads
-- You draw both maps per BOARD.md (Maps), sources beside them: facts, confirmed by the technical person in part 2
-- A fact stated in a question is verified this session, with its source
-- Done: both maps on the board, read back clean; you can open the first round with concrete cases from today ("Today a resident's open letters stay in their own list while they are on leave. Should a colleague take them over?")
+- Miro board link given → **resume**: full read per BOARD.md (Read); every comment, hotspot and note per BOARD.md (Async input); log folder from the header; continue at the first part not Done
+- Else **new**: create per BOARD.md (Create); only the Header frame now; other frames come with their content
+- Log folder `~/.miro-spec/<board id>/`: `log.md`, `facts.md`, `board-ids.json`, `miro-notes.md`; it outlives compaction, reboots and worktrees
+- Kind: from the request; unclear → the first question
+- People and parent from context, as one veto line in the first message ("You decide, Dominic reviews, parent: milestone Production. Change any?")
+- Done: header written (title, goal, kind, board status Drafting, repo, people, parent, log path); log folder exists
 
-## 3. Grill
+## 1. Facts
 
-`$grilling` runs the rounds; its design tree follows the parts below: a part's questions reach the frontier once the parts it needs are Done. Resume: Open items owned by the person present first, then the first part not yet Done. Questions per part: GRILL.md.
+- Subagents (`$subagents`), parallel, background: today's modules, stores, and every writer, reader and exit of the data touched; how it deploys today (infra: accounts, environments, stacks, roles, state); the repo's glossary and layering rules (`AGENTS.md`, `GLOSSARY.md`); the resources the user gave; where the thing is **not** possible today
+- Sources: repo → pinned library source (`.repos/<lib>`, `node_modules/<lib>`) → library docs → web; versions and names from the repo, memory only as a lead
+- Done: facts.md, each fact with `path:line` or URL, blockers on top; you can open with a concrete case from today
 
-| # | Part | Needs | Done |
-|---|---|---|---|
-| 1 | Problem | – | one concrete case today; who suffers; the Today flow drawn from it, confirmed: "is this what happens today?" |
-| 2 | Today map | – | the technical person confirmed Today map and Data anatomy element by element: no writer, reader or exit missing |
-| 3 | Outcome | 1 | shape picked (Shapes before detail); observable lines, false today, true after, each a result, never the mechanism; what must keep working |
-| 4 | Target flow | 3 | the picked shape's flow, Today flow's names; confirmed: "is this what you'd see?"; refactor or migration: Outcome's keep-working lines instead |
-| 5 | Change map | 2, 3 | Today map copied, every element marked; `moves` arrows; a hotspot beside each node an Open question is about; arrows follow the repo's layering; every rule has one owning node; the feature type's drawings (below) drawn; the technical person confirmed it |
-| 6 | Users | 3 | every role, human and system, with what it may and may not do here; every job and outside system on the Change map among them |
-| 7 | User stories | 4, 6 | the users' journey along the Target flow, start to end; each: role, want, so that |
-| 8 | Examples | its story | per rule ≥1 example; per story ≥1 failure example; Givens in Data anatomy's real shapes |
-| 9 | Pictures | alongside 7–8 | every new or changed screen state an example names, after-state; before only when it helps the person decide |
-| 10 | Terms | alongside all | every NEW UI word and NEW code name this spec introduces has one Terms row; existing glossary words used as defined |
-| 11 | Out of scope | alongside; sweep after 8 | every adjacent idea raised sits in a story or here |
-| 12 | Interfaces | 5, 8 | every new or changed Change map arrow carries its I-IDs; every example's "when" is a call, event, or action on a named screen, its arrow in Examples' Arrow cell; every failure a named error; the code typechecks as stubs in a scratch worktree and passes the repo's static rules (lint, unused exports): a subagent, never merged; a failure is a design finding |
-| 13 | Data | 12 | every new or changed store on the Change map carries its C-IDs: owner, shape, migration of existing data, deletion; or "no stored change" decided |
-| 14 | Seams to test | 8, 12 | every example has one seam, on an arrow: existing first, highest possible |
-| 15 | Risks | all; write any the moment it shows | every risk has a decision (handle, cut, accept) or an Open item |
+## 2. Interview
 
-Behaviour parts: 1, 3, 4, 6–11. Design parts: 2, 5, 12–15.
+`$grilling` runs it under GRILL.md's rules; each answer lands in log.md the moment it is given. Order: Problem → Goal → Shape. Resume: Open rows owned by the person present first.
 
-- **Problem before solution**: people arrive with a solution; record it as a proposal and walk back to what goes wrong without it, or the board specs the first idea
-- **Shapes before detail**: once Problem is Done, show 2–3 shapes side by side: the pitched one, the simplest one that fixes the Problem case, a third only if real; each a fat-marker change map on the Today map (boxes and arrows, no internals), cost = count of new and changed boxes and arrows, plus rough days (subagent). The human picks → Decided row; the others → Out of scope
-- **Target after the pick**: Target flow and Change map wait for the picked shape; drawn earlier, they lock in the pitch
-- **Drawings by feature type** (BOARD.md Layout): UI → screen anatomy in Pictures, today's screen regions with their component names; async job, transaction, race → Runtime, a Mermaid sequence; infra → Deployment: processes, queues, schedules, stores; refactor or migration → Stages, today → each shippable stage → target, the `moves` arrows its content
-- **Cuts**: a recommended cut never touches the story that fixes the Problem case; the pitch's extras go first
-- Interfaces, Data and Seams start per story once its examples are Done; it need not wait for every story
-- **Edge and failure examples**: you draft each story's from GRILL.md's edge list as numbered Proposal rows, show them, ask "yes to E5–E11 as shown?"; a yes decides exactly those IDs; ask one by one only about rows the person rejects or changes
+- **Problem before solution**: a pitched solution → Proposal row; walk back to what goes wrong without it
+- **Shape**: show 2–3 shapes as pictures in chat (ASCII in a code block, ≤15 lines each): the pitched one, the simplest one that fixes the Problem case, a third only if real; cost = new and changed boxes and arrows + rough days (subagent). The human picks, always, even under the stop rule; "you decide" → show your pick, ask "yes to B?"
+- **Cuts**: a cut never touches what fixes the Problem case; the pitch's extras go first
+- Phase end: Problem, Goal, Shapes (the picked one marked), Out of scope
+- Done: shape picked by a human; Problem, Goal, Shapes on the Miro board
 
-### Audience
+## 3. Draw
 
-- **People**: ride with the first Problem question, in plain words: name, role, what they decide, who else must agree, parent issue or milestone. Technical or not: inferred from the role. Exact Miro display name: only of people who will leave async input. Resume: skip people already on the header
-- **Language**: always that of the person present
-- **Questions carry their content**: paste exactly what is being decided into the message, numbered, ≤8 rows per "yes to …"; the board link is extra; one decision per question
-- **Non-technical**: behaviour parts only. Overrides `$grilling`: ≤5 questions per round, most-blocking first; the round's answers on the board before the next
-  - their words: what they see, click, read, receive, in the product's UI language
-  - every question a scenario with invented names and values: "Dr. Lenz opens Dr. Kim's open letter while Kim is on leave. What should he be able to do?"
-  - show first: the Today or Target flow, or a mockup in Pictures; link the frame in the question, ask "is this what you'd see?"
-  - a technical question surfaces → Open, kind technical, owner a technical person; move on
-- **Technical**: design parts, and behaviour they may decide
-  - every design proposal grounded by subagents reading the repo: the repo's existing pattern first, its `path:line` in your message, not on the board; new pattern only when none fits, with the reason
-  - `$codebase-design` for modules, interfaces, seams; `$effect-design` in Effect code
-  - interfaces as code widgets with IDs; a real choice → two side by side
-  - behaviour they may not decide → Open, kind behaviour, owner who may
-- **Both**: all parts; behaviour still in scenarios and pictures
-- **Several people**: attribute each answer to its speaker; disagreement → Open, owner the one who decides
-- Code contradicts what a human says → ask at once: "The code lets only the author see a letter in their own list; you said colleagues see it too. Which is right?"
+- **One** agent draws from facts.md and the picked shape: Today map, Change map; feature: Today flow, Target flow; infra: Deployment (per environment), Stages. One drafter owns the whole picture
+- Show the frame links + ≤5 lines per map on what changes; ask "is this what runs today?" and "is this what you'd see?"; a correction → the same agent redraws
+- Then stories and Examples (feature) or Checks (infra) along the confirmed picture: you draft them as Proposal rows; a subagent checks each Given is reachable on the Target flow or Stages before they are shown
+- Phase end: stories, Examples or Checks, Pictures, Terms; maps pass mapparse (BOARD.md, Maps)
+- Done: a human confirmed Today map and Change map; every story's rows decided; all on the Miro board
 
-### When talk can't settle it: tools, a human still decides
+## 4. Design
 
-- Missing fact → **research**: a subagent reads primary sources; the fact goes onto the frame it bears on, with its source
-- "How should it look?" → **mockup** on the board: two or three different layouts side by side; the human picks
-- "Does this logic hold?" → **logic prototype**: one HTML file, buttons in domain words, the full state shown after each click; linked from the board, thrown away after
-- "Does the code or library allow this?" → **spike** in a scratch worktree, never merged; the finding is a fact with its source
+1. **Drafts**: one subagent per changed module on the Change map, parallel. Brief: the Change map (mapparse output), D rows, Rejected rows, a **not a topic** list (decided or out of scope), facts.md, the repo; existing config or secrets read as today are not an interface; the repo's pattern first; versions and names checked in the repo. Returns TypeScript in the repo's idiom: services, methods, errors, data shapes; I-IDs per Change map arrow; every example's "when" a call, every failure a named error
+2. **Consistency**: a fresh subagent reads all drafts together: shared types, names, ownership, dependency direction. Nothing from 1 reaches the human before it comes back clean; "the drafts fit together" only after that
+3. **Review**: a fresh subagent with `$codebase-design` (+ `$effect-design` for Effect code); hunts optional params, env-presence branches, repeated stage unions, leaked vendor types. Reports facts and questions, fixes only below the stop rule; you sort each: fact → fix; decision → the human
+4. **Typecheck**: the stubs compile in a scratch worktree, never merged, and pass the repo's static rules (lint, unused exports); a failure is a design finding
+5. After any change, 2–4 again; "ready" only after a clean run
+- To the human: ts blocks + ≤5 bounded choices per message
+- Phase end: Interfaces, Data
+- Done: 2–4 clean on the final drafts; every choice decided by a human; on the Miro board; the log flushed: every log row on Decided or Open, counts match
 
-## 4. Write the board live
+## 5. Check
 
-- Each round's answers land per Who supplies what, in one batched write per BOARD.md (Writes and reads)
-- Open item answered → State `answered`, Answer = the new `D` ID
-- Done: every answer of the round on the board, or its write running, before the next round starts
+1. **AFK review**: a fresh subagent gets the Miro board as read (maps via mapparse), the repo, the parts table's Done column; "build this from the Miro board alone; list every question you'd ask, every contradiction with the code, every Done that fails". Facts and questions only; sorted by the stop rule; a decision → back to the phase it belongs to
+2. **Appetite**: a rough size against Goal's appetite; over → Scope cut
+3. Ready when all hold: the log flushed (step 4); the picked shape is a human's D row; Change map confirmed; step 4 clean; the Interfaces code typechecks again as stubs on today's repo; Open clear (BOARD.md); no Proposal mark; every D row has who and date; header complete; maps pass mapparse; no unresolved comment, hotspot or note; one name per concept across Miro board, Terms, glossary and code
+- Done: all hold, the spec owner confirms → board status `Ready for tickets <date> @ <repo commit>`; next: `/miro-tickets <board>`
 
-## 5. Readiness gate
+## Short path
 
-Run when every part looks Done, or when asked; after pending writes land.
+"Fast", "lean", "just get to production" → say which of these you cut: Today flow, Pictures beyond changed screens, Terms, a third shape, edges beyond one failure per story or stage, the appetite sizing. Always kept: the shape pick, the Change map, step 4's review and typecheck, the readiness check.
 
-- **AFK review**, one pass, even while Open has rows: a fresh subagent; brief: the board (maps as `scripts/mapparse.py` output), the repo, step 3's Done column pasted (it never saw this skill); "build this feature from the board alone; list every question you'd have to ask, every contradiction between board and code, every Done that fails". Findings ranked, one line each, filtered by the stop rule (BOARD.md): a fact → fix it; a decision → Open with owner, back to step 3
-- **Appetite**: a rough size of the whole spec (subagent, or the technical person) against Outcome's appetite (none set → ask the spec owner for one); over → back to the spec owner with what to cut, per Cuts (step 3), before Ready
-- Ready when all hold:
-  - Open clear (BOARD.md)
-  - every part's Done in step 3 holds
-  - every map passes `scripts/mapparse.py` (BOARD.md, Maps)
-  - no proposal mark left: each accepted (Decided) or removed
-  - every Decided row has who and date
-  - header complete: title, goal, people with roles (Miro display names where asked), repo, parent or `none`
-  - no unresolved comment, hotspot or human note on the board
-  - one name per concept across board, Terms, repo glossary and interface code
-- Done: every check passes; the spec owner confirms → board status Ready for tickets, Decided row; tell them: "/miro-tickets may still bring back questions that change what users see or a ticket's cut; nothing else."
+## Scope cut
 
-## 6. End the session
+List every D row as keep or cut, get one yes from the spec owner, then redesign from the kept rows; cut rows get `Replaces:` rows; nothing builds on a reversed row.
 
-When the person leaves, or no Open item or part on the frontier is theirs; after pending writes land:
+## End the session
 
-- Open: every item has a named owner, a kind, Blocks
-- Board status: Drafting, or Ready for tickets after step 5
-- Tell them:
-  - decided this session: count + frame links
-  - your stop-rule rows, for veto
-  - Open per owner
-  - next: `/miro-spec <board>` with `<owner>` on `<items>`, the earliest part first; or `/miro-tickets <board>`
-- Done: the next session can start from the board alone
+When the person leaves or nothing on the frontier is theirs:
+
+- Mid-phase: log.md stays the record; only Open rows for other owners go to the Miro board
+- miro-notes.md merged into BOARD.md (Mechanics, marked verified); tell the user BOARD.md changed
+- Tell them: decided this session (count, frame links); your agent rows for veto; Open per owner; next: `/miro-spec <board>` with `<owner>` on `<items>`, or `/miro-tickets <board>`
+- Done: the next session can start from the Miro board and the log folder alone

@@ -1,7 +1,7 @@
 interface:
   display_name: "Miro Spec"
-  short_description: "Grill people into one Miro board that is the whole spec"
-  default_prompt: "Use $miro-spec to grill whoever is answering, technical or not, about the idea or board in my prompt; write each round's decisions onto the Miro board, park what they can't decide in Open with an owner, and tell me who to grill next or that the board is ready for $miro-tickets."
+  short_description: "Interview people into one Miro board that is the whole spec"
+  default_prompt: "Use $miro-spec on the idea or Miro board in my prompt: gather facts silently, interview me on problem, goal and a shape I pick from pictures, keep answers in the decision log, write the Miro board once per phase, draw the today and change maps, design and check the interfaces, and tell me who to ask next or that the Miro board is ready for $miro-tickets."
 
 policy:
   allow_implicit_invocation: false

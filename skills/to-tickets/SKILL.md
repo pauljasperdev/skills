@@ -9,6 +9,8 @@ Ticket = **intent**: what to build, seen from the user's side. The implementer o
 
 No code state in a ticket: what the code does today, which libraries, services, or limits it has. It is stale by the time the ticket is built, and the implementer reads the code anyway.
 
+Source is a Miro spec board (from `/miro-spec`) → this skill files nothing; tell the user to run `/miro-tickets <board>`.
+
 ## Provenance
 
 Sort every line by kind:

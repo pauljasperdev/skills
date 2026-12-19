@@ -1,7 +1,7 @@
 interface:
   display_name: "Miro Tickets"
   short_description: "AFK-ready tickets from a finished Miro spec board"
-  default_prompt: "Use $miro-tickets on the Miro board I name: gate on its readiness, check the slices against the code, and draft one self-contained GitHub ticket per tracer-bullet slice, with the slice's interfaces, its board examples as acceptance criteria, and links to the frames; before publishing, show me the breakdown, the changes since I approved it, and a link to each body."
+  default_prompt: "Use $miro-tickets on the Miro board I name, reading only the Miro board: check its readiness (gaps go to its Open and back to $miro-spec), check the slices against the code, and draft one self-contained GitHub ticket per tracer-bullet slice, with the slice's interfaces, its board examples as acceptance criteria, and links to the frames; before publishing, show me the breakdown, the changes since I approved it, and a link to each body."
 
 policy:
   allow_implicit_invocation: false
