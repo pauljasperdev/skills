@@ -1,7 +1,7 @@
 interface:
   display_name: "Miro Spec"
-  short_description: "Interview people into one Miro board that is the whole spec"
-  default_prompt: "Use $miro-spec on the idea or Miro board in my prompt: gather facts silently, interview me on problem, goal and a shape I pick from pictures, keep answers in the decision log, write the Miro board once per phase, draw the today and change maps, design and check the interfaces, and tell me who to ask next or that the Miro board is ready for $miro-tickets."
+  short_description: "Work out what will be built in chat, one approved item at a time, onto one Miro board"
+  default_prompt: "Use $miro-spec on the idea or Miro board in my prompt: answer my questions first, dig facts silently, then show me one thing at a time in chat (scope, behaviour, one architecture diagram, services and data, one interface per service, a fresh final check); write each item to the Miro board only after my ok and tell me exactly what you added, until the Miro board is ready for $miro-tickets."
 
 policy:
   allow_implicit_invocation: false

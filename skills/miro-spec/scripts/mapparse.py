@@ -1,23 +1,30 @@
-"""Print the maps in a Miro canvas result as nodes and edges; exit 1 on a broken map.
+"""Print the diagrams in a Miro canvas result as nodes and edges; exit 1 on a broken diagram.
 
 Usage: python3 -I mapparse.py <result.json | result.svg> [--expect NAME=NODES/EDGES ...]
+                              [--max-nodes N] [--max-edges N] [--png DIR]
 
 Input: a canvas_read_as_svg result ({"svg"}), a write result ({"result_svg", "skipped"}) or bare SVG.
 Scope: every <g data-diagram>; a frame without one counts as one diagram if it holds connectors.
-Notation (BOARD.md, Maps), text only, colour ignored:
-  node  "name"  or  "name<br>changed|new|removed[ · IDs]"      (no line 2 = existing)
-  edge  "kind[ · new|changed|removed][ · IDs]"  or  "moves: <what>"
+Notation (BOARD.md, Diagrams), text only, colour ignored:
+  node  "name"  or  "name<br>new|changed|removed"      (no line 2 = unchanged)
+  edge  "verb[ · new|changed|removed]"
 Fails on: skipped or failed write items, a connector end not in the input, an unlabelled
 connector, an unknown label part, a "(new)"-style status, a duplicate node name, a count
-differing from --expect (NAME: case-insensitive substring of the diagram's or frame's title).
+differing from --expect (NAME: case-insensitive substring of the diagram's or frame's title),
+more nodes or edges than --max-nodes (default 12) / --max-edges (default 15); 0 turns a limit off.
+--png DIR: one PNG per diagram (boxes at their positions, straight arrows with labels) via
+rsvg-convert, to look at the layout; without rsvg-convert the SVG is kept instead.
 Mermaid widgets (data-type="diagram") are printed as source, unchecked."""
 import html
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-STATUS = {'existing', 'changed', 'new', 'removed'}
+STATUS = {'existing', 'unchanged', 'changed', 'new', 'removed'}
 IDS = re.compile(r'([MIC]\d+[\s,–-]*)+')
 SHAPES = {'rect', 'circle', 'ellipse', 'polygon', 'path'}
 SKIP = {'frame', 'container', 'custom-widget', 'sticky', 'divider'}
@@ -36,6 +43,75 @@ def lines_of(s):
     return out
 
 
+def translate(t):
+    m = re.search(r'translate\(\s*(-?[\d.]+)(?:[\s,]+(-?[\d.]+))?', t or '')
+    return (float(m.group(1)), float(m.group(2) or 0)) if m else (0.0, 0.0)
+
+
+def rect_box(el, ox, oy):
+    return (ox + float(el.get('x', 0)), oy + float(el.get('y', 0)),
+            float(el.get('width', 0)), float(el.get('height', 0)))
+
+
+def side_point(box, side, toward):
+    x, y, w, h = box
+    pts = {'left': (x, y + h / 2), 'right': (x + w, y + h / 2), 'top': (x + w / 2, y), 'bottom': (x + w / 2, y + h)}
+    if side in pts:
+        return pts[side]
+    return min(pts.values(), key=lambda p: (p[0] - toward[0]) ** 2 + (p[1] - toward[1]) ** 2)
+
+
+def center(box):
+    return box[0] + box[2] / 2, box[1] + box[3] / 2
+
+
+def render(m, folder):
+    esc = html.escape
+    boxes = [n['box'] for n in m['nodes']] + [gr['box'] for gr in m['groups']]
+    if not boxes:
+        return None
+    x0 = min(b[0] for b in boxes) - 60
+    y0 = min(b[1] for b in boxes) - 60
+    x1 = max(b[0] + b[2] for b in boxes) + 60
+    y1 = max(b[1] + b[3] for b in boxes) + 60
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0} {y0} {x1 - x0} {y1 - y0}" '
+           f'width="{x1 - x0}" height="{y1 - y0}" font-family="Helvetica, Arial, sans-serif">',
+           f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="#ffffff"/>',
+           '<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" '
+           'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>']
+    for gr in m['groups']:
+        x, y, w, h = gr['box']
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#757575" stroke-width="2"/>'
+                   f'<text x="{x + 16}" y="{y + 32}" font-size="22" font-weight="bold">{esc(gr["label"])}</text>')
+    for n in m['nodes']:
+        x, y, w, h = n['box']
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{n["fill"]}" '
+                   f'stroke="{n["stroke"]}" stroke-width="2"/>')
+        top = y + h / 2 - (len(n['lines']) - 1) * 13
+        for i, line in enumerate(n['lines']):
+            out.append(f'<text x="{x + w / 2}" y="{top + i * 26 + 7}" font-size="20" text-anchor="middle">{esc(line)}</text>')
+    for e in m['edges']:
+        a, b = e['ends']
+        if not a or not b:
+            continue
+        p = side_point(a['box'], e['sides'][0], center(b['box']))
+        q = side_point(b['box'], e['sides'][1], center(a['box']))
+        out.append(f'<line x1="{p[0]}" y1="{p[1]}" x2="{q[0]}" y2="{q[1]}" stroke="#1a1a1a" stroke-width="2" '
+                   f'marker-end="url(#a)"/>')
+        mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+        out.append(f'<text x="{mx}" y="{my - 6}" font-size="16" text-anchor="middle" fill="#1a1a1a" '
+                   f'stroke="#ffffff" stroke-width="4" paint-order="stroke">{esc(e["label"])}</text>')
+    out.append('</svg>')
+    os.makedirs(folder, exist_ok=True)
+    base = os.path.join(folder, re.sub(r'[^\w.-]+', '_', m['where']).strip('_') or 'diagram')
+    open(base + '.svg', 'w', encoding='utf-8').write('\n'.join(out))
+    if shutil.which('rsvg-convert'):
+        subprocess.run(['rsvg-convert', '-o', base + '.png', base + '.svg'], check=True)
+        os.remove(base + '.svg')
+        return base + '.png'
+    return base + '.svg'
+
+
 def split_marks(parts, where, errors):
     status, ids = None, []
     for p in parts:
@@ -45,7 +121,7 @@ def split_marks(parts, where, errors):
             ids.append(p.strip(' ,'))
         else:
             errors.append(f'{where}: unknown label part "{p}"')
-    return status or 'existing', ', '.join(ids)
+    return status or 'unchanged', ', '.join(ids)
 
 
 def load(path):
@@ -79,14 +155,20 @@ def parse(svg, errors):
     for g in scopes:
         name = g.get('data-diagram') or g.get('data-frame')
         where = f'{frame_of(g)} › {name}'.strip(' ›')
-        nodes, anchors = {}, {}
+        nodes, anchors, groups = {}, {}, []
 
-        def walk(el, group):
+        def walk(el, group, ox, oy):
             for ch in el:
                 t = tag(ch)
                 if t == 'g':
-                    sub = ' '.join(lines_of(ch.get('data-content'))) if ch.get('data-type') == 'stencil' else group
-                    walk(ch, sub)
+                    dx, dy = translate(ch.get('transform'))
+                    sub = group
+                    if ch.get('data-type') == 'stencil':
+                        sub = ' '.join(lines_of(ch.get('data-content')))
+                        box = next((r for r in ch if tag(r) == 'rect' and r.get('data-type') == 'container'), None)
+                        if box is not None:
+                            groups.append({'label': sub, 'box': rect_box(box, ox + dx, oy + dy)})
+                    walk(ch, sub, ox + dx, oy + dy)
                 elif t in SHAPES and ch.get('data-type') not in SKIP:
                     ls = lines_of(ch.get('data-content'))
                     if not ls:  # sequence anchor: belongs to the nearest participant
@@ -97,8 +179,10 @@ def parse(svg, errors):
                     if re.search(r'\((new|changed|removed)\)$', ls[0]):
                         errors.append(f'{where}: node "{ls[0]}": status goes on line 2, after <br>')
                     nodes[ch.get('id')] = {'label': ls[0], 'status': status, 'ids': ids, 'group': group,
-                                           'cx': float(ch.get('x', 0)) + float(ch.get('width', 0)) / 2}
-        walk(g, None)
+                                           'cx': float(ch.get('x', 0)) + float(ch.get('width', 0)) / 2,
+                                           'lines': ls, 'box': rect_box(ch, ox, oy),
+                                           'fill': ch.get('fill') or '#ffffff', 'stroke': ch.get('stroke') or '#757575'}
+        walk(g, None, 0.0, 0.0)
         names = [n['label'] for n in nodes.values()]
         for dup in sorted({n for n in names if names.count(n) > 1}):
             errors.append(f'{where}: duplicate node name "{dup}"')
@@ -133,9 +217,11 @@ def parse(svg, errors):
                 parts = [p.strip() for p in lab.split(' · ')]
                 kind = parts[0]
                 status, ids = split_marks(parts[1:], f'{where}: edge "{lab}"', errors)
-            edges.append({'from': a, 'to': b, 'kind': kind, 'status': status, 'ids': ids, 'what': what})
+            edges.append({'from': a, 'to': b, 'kind': kind, 'status': status, 'ids': ids, 'what': what,
+                          'label': lab, 'ends': (nodes.get(el.get('data-start')), nodes.get(el.get('data-end'))),
+                          'sides': (el.get('data-start-side'), el.get('data-end-side'))})
         out.append({'name': name, 'frame': frame_of(g), 'where': where, 'id': g.get('data-miro-id'),
-                    'nodes': list(nodes.values()), 'edges': edges})
+                    'nodes': list(nodes.values()), 'edges': edges, 'groups': groups})
     mermaid = [(el.get('data-title') or '', frame_of(el), (el.text or '').strip())
                for el in root.iter() if tag(el) == 'foreignObject' and el.get('data-type') == 'diagram']
     return out, mermaid
@@ -144,12 +230,18 @@ def parse(svg, errors):
 def main(argv):
     if not argv or argv[0].startswith('-'):
         sys.exit(__doc__)
-    path, expect = argv[0], []
+    path, expect, limits, png = argv[0], [], {'--max-nodes': 12, '--max-edges': 15}, None
     rest = argv[1:]
     while rest:
         if rest[0] == '--expect' and len(rest) > 1 and re.fullmatch(r'.+=\d+/\d+', rest[1]):
             name, counts = rest[1].rsplit('=', 1)
             expect.append((name, *map(int, counts.split('/'))))
+            rest = rest[2:]
+        elif rest[0] in limits and len(rest) > 1 and rest[1].isdigit():
+            limits[rest[0]] = int(rest[1])
+            rest = rest[2:]
+        elif rest[0] == '--png' and len(rest) > 1:
+            png = rest[1]
             rest = rest[2:]
         else:
             sys.exit(f'bad argument: {rest[0]}\n\n{__doc__}')
@@ -168,6 +260,14 @@ def main(argv):
             extra = f"  {e['ids']}" if e['ids'] else ''
             extra += f"  what={e['what']}" if e['what'] else ''
             print(f"  edge  {e['from']} -> {e['to']}  {e['kind']}  {e['status']}{extra}")
+        if limits['--max-nodes'] and len(m['nodes']) > limits['--max-nodes']:
+            errors.append(f"{m['where']}: {len(m['nodes'])} nodes, max {limits['--max-nodes']}: group unchanged ones")
+        if limits['--max-edges'] and len(m['edges']) > limits['--max-edges']:
+            errors.append(f"{m['where']}: {len(m['edges'])} edges, max {limits['--max-edges']}: split the diagram")
+        if png:
+            made = render(m, png)
+            if made:
+                print(f'  picture  {made}')
     for title, frame, src in mermaid:
         print(f'## {frame} › {title} (mermaid)\n{src}')
     for name, n, e in expect:

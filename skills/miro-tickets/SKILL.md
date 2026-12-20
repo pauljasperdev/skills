@@ -1,132 +1,109 @@
 ---
 name: miro-tickets
-description: Turn a Miro spec board that passed its readiness check into GitHub issues, one vertical slice each, that agents build AFK until pre-merge.
+description: Cut a Miro spec board that is Ready for tickets into self-contained GitHub issues once the spec owner approves the cut in chat; after the build, compare the merged code with the board.
 disable-model-invocation: true
 ---
 
 # Miro Tickets
 
-The Miro board is the spec; an issue is one slice of it, and issues live only in GitHub. A fresh agent builds each issue **AFK** from the issue and the repo alone; nobody reads it again until pre-merge. Bar: a builder of any issue has nothing left to ask. Your only source is the Miro board: no log, no scratch files, no earlier chat.
+The Miro board is what will be built; an issue is one slice of it, built AFK by a fresh agent from the issue and the repo alone. Your only spec source is the Miro board: no log, no scratch files, no earlier chat. The spec owner approves the cut in chat before anything reaches GitHub; design happens only in `/miro-spec`.
 
-**After a context compaction**: re-read this file and [`../miro-spec/BOARD.md`](../miro-spec/BOARD.md) (the contract: frames, IDs, tables, stop rule, reads, writes); say in one line which step you are in before the next action.
+- The contract (frames, diagrams, reads, writes) → [`../miro-spec/BOARD.md`](../miro-spec/BOARD.md)
+- Every message in [`../miro-spec/GRILL.md`](../miro-spec/GRILL.md)'s Message form; "Miro board" or "GitHub Project", never bare "board"
 
-"Board status" is the Miro header field; "Project Status" the GitHub Project field. Always "Miro board" or "GitHub Project", never bare "board".
+**After a compaction**: re-read this file and BOARD.md; say in one line which step you are in before the next action.
 
-## Provenance
-
-- Every issue line traces to a Miro board frame
-- The user's messages here shape only slicing: boundaries, titles, blocked-by edges
-- Slicing is your proposal until the user approves it
-- A missing decision or design goes to the Miro board's Open; this skill files what the Miro board decided and nothing more: no design, no grilling, no drafts past a failed check
-
-## 1. Check
+## 1. Gate
 
 - Miro board link from the user; none → ask
-- Board status **Ready for tickets**, re-check only: Open clear (BOARD.md); no unresolved comments; header names the repo and the parent or `none`; the picked shape is a human's Decided row; every new or changed Change map arrow carries I-IDs and the Interfaces frame holds them; every E has a seam
-- Board status **Ticketed** → **update mode**, steps 2–8 on the delta: the parent's or milestone's issues (`gh issue list`) and their Builds lines; S/E/I/C IDs no issue builds → new issues; a `Replaces:` row whose replaced row an issue builds → edit that body + comment what changed; that issue in Project Status In Progress → comment only, tell the user
-- Fails → each gap as an Open row on the Miro board (frame, what is missing, owner: the header person who decides that kind), board status Drafting; tell the user the gaps and end with "run `/miro-spec <board>`"
-- Done: check passed, update mode set, or gaps on Open and the run ended
+- Board status `Ticketed` → **Ticketed mode** (below)
+- Board status `Ready for tickets` and all hold: every Behaviour example traces to an interface or a table; every service on Architecture has a Services row and an interface; every table change has its steps; the header names the repo
+- Fails → the gaps in chat, one line each (frame, what is missing); end with "run `/miro-spec <board>`"; no drafts, no design here
+- Done: passed, Ticketed mode, or ended with the gaps
 
 ## 2. Read
 
-- Full read per BOARD.md (Writes and reads): text, code, picture twins; each map through `python3 -I <miro-spec skill folder>/scripts/mapparse.py`
-- Index by ID: each story, each E (Title, story or stage, seam), each module, interface item and data change (owning module), Terms with Code names, Out of scope, Stages
-- Done: nothing on the Miro board unread; every S, E, M, I, C indexed
+- Full read per BOARD.md (Read): text, code verbatim, picture twins, the Architecture diagram through mapparse
+- Index: each example (E ID, story, rule, failure), each service with its interface and dependencies, each table change with its steps, Terms, Out
+- Done: nothing on the Miro board unread; every E, service and table change indexed
 
-## 3. Slice
+## 3. Check against the code
 
-- **Tracer bullets**: each issue a thin end-to-end path through every module it needs, one fresh session
-- Feature: a path along changed Change map elements, screen to store. Infra: a stage's path, trigger to what runs after it (Deployment). New area → the first is the thinnest, real interfaces wired
-- **Verifiable alone**: each criterion's Given is reachable from the issue plus its blockers; each code change has a criterion that observes it; never a test-only or interface-only issue
-- **Blocker edges**: each follows a Change map arrow from the blocked issue's elements into one the blocker creates or changes, or the shared-interface rule: a shared interface is built by the first slice that uses it end to end. Not an edge: release order; a shared small error or type (whichever lands first adds it). Prefer a wide frontier
-- A `moves` arrow → a prefactor issue, blocking the slices whose path crosses the moved code
-- Coverage per ID: every E in exactly one issue's criteria; every S reached through its examples; every I and C introduced by exactly one issue (expand–contract may touch them again)
-- Done: draft breakdown + coverage table by ID, no gaps, no doubles; the critical path named
+- One read-only subagent (`$subagents`); brief: the indexed board, the repo root. Returns with `path:line`: the code that owns each service or table today and the pattern to follow; the files each slice will touch; what must move first so a slice lands small; every consumer of each changed interface or table; anything the board misses or contradicts
+- A contradiction or a missing decision → step 1's Fails path
+- Done: every service and table change has its files
 
-## 4. Check against the code
+## 4. Cut
 
-- One read-only subagent across all slices (`$subagents`; one per group only when large); brief: the design frames, the slices' IDs, the repo root; sources in [examine-work](../examine-work/SKILL.md)'s order. Returns, with `path:line`:
-  - **Fit**: the owning module owns this today; the pattern to follow
-  - **Prefactor**: what must change first so a slice lands small, behaviour unchanged
-  - **Blast radius**: every consumer of each changed interface or data shape, by module, with counts
-  - **Overlooked**: entry points, writers, jobs, permissions, existing rows the Miro board misses or contradicts
-  - **Seams**: each E's seam exists, or must be built
-- The repo changed in the Miro board's modules since the commit in board status Ready for tickets → re-typecheck the Interfaces code as stubs in a scratch worktree, never merged
-- Sort each finding by the stop rule: below it → an `implementer's call` Decided row; above it, or a failed typecheck → step 1's Fails path
-- Findings that shape slicing → revise: prefactor first; wide blast radius → **expand–contract** (add new form; migrate callers in batches, each blocked by the expand; remove old form, blocked by every batch)
-- Show the breakdown: per issue title, blocked by, what it delivers, IDs, rough days; the sum against the Goal's appetite (over → back to the spec owner); the critical path; the coverage table; the Project Status per issue (where repo docs put agent-filed work; silent → ask). Ask: granularity, edges, merge or split
-- Done: every slice checked; the user approved the breakdown and Project Status
+- **Slice 1**: the thinnest working path end to end that also lands every shared type, every adds-only migration and each breaking change's add-new step; every other slice is blocked by it
+- **Then tracer bullets**: each a thin path through every service it needs, one fresh session, verifiable alone; extra blockers only along an Architecture arrow; prefer a wide frontier
+- **Breaking table change**: move readers (one slice per group of readers) → remove old (blocked by every move)
+- **Human needed**: a slice that needs a person (an account, a secret, a manual run, a review) is marked with who and what
+- **Coverage**: every E in exactly one slice; every interface and table change introduced by exactly one slice
+- In chat: one table (slice · what the user notices · blocked by · examples · human needed), the order, the critical path, the Project Status per issue (repo docs; else [issue2thread](../issue2thread/SKILL.md)'s Issue tracking)
+- Done: the spec owner's ok on slices, order and blockers
 
 ## 5. Write
 
-One file per issue, the body exactly as it will be filed:
+One file per issue, the body exactly as filed:
 
 ````markdown
-Spec: [<board title>](<board link>): context; this issue is the contract
-Builds: [<frame>](<frame link>), … (S1, E1–E4, M1, I1–I2, C1)
-Real gap or conflict → comment the question here naming its owner (<name>, decides <kind>), set Project Status to Backlog, end your run.
+Spec: [<board title>](<board link>), for context only; this issue is complete.
+Needs a human: <who, what> ← only when marked
 
-## Scope
+## What changes
 
-<what is true when this slice lands, from the user's or operator's side; the story or stage it serves>
-<visible texts and states this slice owns from Decided rows no example covers>
-<the part of each picture's twin this slice builds>
+<1–3 lines, from the user's or operator's side>
 
-## Implementation
+## Behaviour
 
-Owning module: <module>; uses <modules> (direction per Change map)
+- [ ] E3 <rule>: <example>. If <X>, then <Y>. Tested at <service or screen>
+
+## Interface
 
 ```ts
-<only the interface items this slice introduces or changes; board IDs stripped>
+<copied verbatim from the Interfaces frame: what this slice builds, then what it uses>
 ```
 
-- Uses, built by blockers: `<name>` (#<N>), …
-- Data: <shape, state change, migration, from the Data frame>
-- Names: <term> = `<CodeName>`, from Terms
-- Fixed, cross-module only: the interfaces above, ownership, names, stored data, dependency direction, seams
-- Yours: everything inside each module, behind the Fixed interfaces; the Miro board's `implementer's call` rows are suggestions
+Data: <table change and its step, from the Data frame>
+Names: <UI word> = `<CodeName>`, from Terms
 
-## Acceptance criteria
+## May touch
 
-- [ ] <E-ID> <Title>: given …, when …, then …; tested at <seam>
+- `<path>`: <why>
+
+Anything outside this list, or a real gap → comment the question here naming the spec owner, set Project Status to Backlog, end your run.
 
 ## Out of scope
 
-- <Out of scope lines a builder of this slice would reach for>
+- <Out cards a builder of this slice would reach for>
 - <neighbouring slice>: <its issue title>
 ````
 
-- Self-contained: the builder may never open the Miro board; copy the slice's part once, link for context
-- Implementation copies the Miro board: code verbatim, names only from it
-- Durable: names, types, behaviour; no file paths, line numbers, step lists
-- IDs once in Builds plus each criterion's E-ID; no `D` IDs in the body; a prefactor's Builds cites the IDs of the issues it unblocks
-- New term → criterion "repo glossary gains <UI word> · <code name> · <meaning>", backed by a Decided row authorising the glossary edit
-- Prefactor: Scope = target shape, behaviour unchanged; criteria = existing checks stay green + the new shape exists. Expand–contract: expand = both forms work; batch = no caller of the old form left in <modules>; contract = old form gone
-- AFK: every choice fixed or labelled `<topic>: implementer's call`; hunt TBD, "e.g.", "or", "consider"
-- Title: the outcome in domain words, ≤12 words. Budget: Scope + criteria fit one screen; body ≤ ~800 words plus code; over → split the slice, never cut criteria
-- Done: one body file per approved slice; coverage table unchanged
+- Self-contained: copy the board slice once; the builder never needs to open the Miro board
+- Every interface name and type from the board verbatim; inside each service the builder chooses
+- Title: the outcome in domain words, ≤12 words; body ≤ ~800 words plus code; over → split the slice
+- Done: one body per approved slice; coverage unchanged
 
-## 6. Check provenance and AFK
+## 6. Cold read
 
-Fresh subagents in parallel on the full drafts; again after a revision, on changed lines and on issues whose criteria or blockers changed:
+- A fresh subagent with the drafts and read access to the repo, nothing else. Returns every question it would ask before building, every example no test can check, every open choice, every file it would need outside May touch
+- Fill from the Miro board; a missing decision → step 1's Fails path
+- Done: comes back clean
 
-- **Provenance**: the Miro board text, the user's messages each with the message it answers, the drafts; not your reasoning. Returns every line it cannot trace, every contradiction, every path, line number or step list
-- **Cold read**: the drafts and read access to the repo, nothing else. Returns every question it would ask before building, every criterion no test or observation can check, every open choice not labelled implementer's call
-- Sort by the stop rule: fill from the Miro board, cut, or an implementer's call; above it → step 1's Fails path
-- Done: all come back clean
+## 7. Publish
 
-## 7. Show
+- In chat: a link to each body file and what changed since the approved cut; ok → publish
+- Repo from the header; tracker conventions from its `AGENTS.md` / `CLAUDE.md`. Blockers first: `gh issue create -R <owner>/<repo> --title … --body-file <file> --blocked-by <N,…> [--parent <N> | --milestone <name>]`; human-needed issues get the repo's label for that, if one exists
+- Project Status per step 4; re-read each issue: body, `blockedBy`, parent, Project Status
+- Miro board, one write: header Issues link, board status `Ticketed`; no issue content on the board
+- Last message: per issue link, Project Status, blockers; the frontier ready to dispatch
+- Done: every issue verified; the header links the issues; board status Ticketed
 
-- In chat: the breakdown table; the diff since the approved breakdown; the implementer's-call rows for veto; a link to each body file
-- The behaviour owner approves Scope + criteria, the technical owner Implementation; one "ok" each, per issue or explicitly for all listed
-- Done: both approved every body
+## Ticketed mode
 
-## 8. Publish
+Both checks, per issue: open → the first, closed → the second.
 
-- Repo from the header; tracker conventions from its `AGENTS.md`/`CLAUDE.md`
-- Blockers first: `gh issue create -R <owner>/<repo> --title … --body-file <file> --blocked-by <N,…> --parent <N> | --milestone <name>`
-- Project Status from step 4, per [issue2thread](../issue2thread/SKILL.md)'s Issue tracking
-- Re-read each issue: body, `blockedBy`, parent, Project Status
-- Miro board, one write: header Issues link = the milestone's or parent's issue list; the implementer's-call rows from steps 4 and 6 on Decided; board status → Ticketed; no issue rows on the Miro board
-- Report per issue: link, Project Status, blockers; the frontier, ready to dispatch
-- Done: every issue verified; header links the issues; board status Ticketed
+- **Board changed since**: an open issue whose copied slice differs from the board → the edited body shown in chat; ok → edit it and comment what changed; Project Status In Progress → comment only
+- **After the build**: one read-only subagent compares the merged code with each frame: every E tested, every interface as on the board, every table change in its migrations, nothing outside the board. Gaps → new slices, shown in chat as in step 4; code that should change the board instead → before → after in chat; ok → update that frame per BOARD.md, append its D row to the log folder's log.md, refresh snapshot.json, then one line naming exactly what changed
+- Done: every gap is a filed issue or an approved board change
