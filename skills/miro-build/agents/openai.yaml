@@ -1,0 +1,7 @@
+interface:
+  display_name: "Miro Build"
+  short_description: "Build a ticketed Miro spec, one thread and PR per unblocked issue"
+  default_prompt: "Use $miro-build on the Miro board I name: find the spec's issues, open one worktree thread per ready, unblocked issue running $build to a PR, and list what waits on blockers or a human."
+
+policy:
+  allow_implicit_invocation: false

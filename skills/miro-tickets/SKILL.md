@@ -97,7 +97,7 @@ Anything outside this list, or a real gap → comment the question here naming t
 - Repo from the header; tracker conventions from its `AGENTS.md` / `CLAUDE.md`. Blockers first: `gh issue create -R <owner>/<repo> --title … --body-file <file> --blocked-by <N,…> [--parent <N> | --milestone <name>]`; human-needed issues get the repo's label for that, if one exists
 - Project Status per step 4; re-read each issue: body, `blockedBy`, parent, Project Status
 - Miro board, one write: header Issues link, board status `Ticketed`; no issue content on the board
-- Last message: per issue link, Project Status, blockers; the frontier ready to dispatch
+- Last message: per issue link, Project Status, blockers; the frontier ready to dispatch; end: "next: `/miro-build <board>`"
 - Done: every issue verified; the header links the issues; board status Ticketed
 
 ## Ticketed mode
