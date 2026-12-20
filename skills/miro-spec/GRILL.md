@@ -19,7 +19,8 @@ Open: Q4 <the question in full> · Q6 … | Nothing open.
 ```
 
 - Bold is the title, nothing else; the spec owner's language and words; a new term explained the first time
-- Block per topic: architecture → ASCII per BOARD.md (Diagrams); a screen → ASCII mock, or in T3 rendered HTML from [the digest template](../digest/template.html) via `html_render`; an interface → ts; behaviour → "if X, then Y"
+- Block per topic: architecture → ASCII per BOARD.md (Diagrams); services → the picture that fits plus ts (SKILL.md step 4); a screen → ASCII mock, or in T3 rendered HTML from [the digest template](../digest/template.html) via `html_render`; an interface → ts; behaviour → "if X, then Y"
+- A table in chat: at most 3 columns, a few words per cell; more → split it, or use a picture or a list
 - Talk in the content's words: the spec owner's terms, the step names of the Where we are line; this skill's own words (done, stop rule, D row, your call) stay inside it; an ID always with its text ("D12 (one chat per patient)"), an outside code with its source ("DKR D002")
 - The spec is scope only: schedule (appetite, time budget, demo date) is never asked or recorded
 - People in examples are roles ("a coder", "the resident"); a persona the requester did not name is never invented
@@ -71,7 +72,7 @@ Open: Q4 <the question in full> · Q6 … | Nothing open.
 
 **Services**
 - what does it hide that its callers never learn? a service whose interface is as big as its body is shallow
-- per dependency: down, slow, wrong answer: what does the user see?
+- does an existing service already do part of it? which way do the dependencies point; a cycle?
 
 **Data**
 - existing rows on deploy: migrate, backfill, leave? who reads it today? deletion?

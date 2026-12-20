@@ -17,7 +17,7 @@ The Miro board is what will be built; an issue is one slice of it, built AFK by 
 
 - Miro board link from the user; none → ask
 - Board status `Ticketed` → **Ticketed mode** (below)
-- Board status `Ready for tickets` and all hold: every Behaviour example traces to an interface or a table; every service on Architecture has a Services row and an interface; every table change has its steps; the header names the repo
+- Board status `Ready for tickets` and all hold: every Behaviour example traces to an interface or a table; every new or changed service on the Services frame has an interface; every table change has its steps; the header names the repo
 - Fails → the gaps in chat, one line each (frame, what is missing); end with "run `/miro-spec <board>`"; no drafts, no design here
 - Done: passed, Ticketed mode, or ended with the gaps
 

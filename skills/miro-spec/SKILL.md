@@ -30,7 +30,7 @@ disable-model-invocation: true
                   each screen in 5 states                         ──ok──► Behaviour
 3  Architecture   one diagram today → target; options if real;
                   walk one story through it                       ──ok──► Architecture
-4  Services       what each hides; if a dependency is down        ──ok──► Services
+4  Services       the code services: one picture, ts shapes       ──ok──► Services
    Data           each table change: adds-only or breaking        ──ok──► Data
 5  Interfaces     one service at a time                           ──ok──► Interfaces
 6  Final check    fresh reviewer; findings one at a time          ──ok──► Ready for tickets
@@ -108,7 +108,10 @@ Built up over two or three messages, redialled through questions until ok:
 
 ## 4. Services and Data
 
-- **Services**: "We need A, B, C. Fine?", one line each on what it hides; per dependency "if it's down, the user sees …" with your recommendation; a new failure the user sees → a failure example on Behaviour (going back)
+- **Services**: a service is a code service; in Effect code a `Context.Service` class. Architecture shows packages and processes; Services goes one level inside them. Goal: the spec owner sees which services are new or changed, where each lives, and where each important part does what. One message:
+  - **Picture**: the form that shows this change best; pick it per case: a request sequence, a dependency map, a handshake, a state machine, a flame chart …; rendered HTML when ASCII can't carry it
+  - **Shapes**: one ts block, each new or changed service as its real class with its file path, every method with name and parameters and one comment; structs and errors wait for Interfaces
+  - A new failure the user sees → a failure example on Behaviour (going back)
 - **Data**: each table change marked adds-only or breaking, with who reads that table today (facts, `path:line` in chat); breaking = add new → move readers → remove old, three separate steps
 - Done: both ok'd and on their frames, or closed as one line each
 
