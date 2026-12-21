@@ -36,6 +36,15 @@ Only on an issue: a number given (`/build 12`) or the branch `<prefix>/<N>-<slug
 - In T3: link the PR to this thread
 - Done: the PR is open, Status In Review verified, the PR linked
 
+## 4. After the PR
+
+Later turns in this thread, once the PR is open. When a review bot (the factory) reviews the PR, it owns review, its fixes and the merge.
+
+- Never answer or resolve the bot's threads, post `/review`, push fixes for its findings, or enable auto-merge
+- Asked whether to merge or what the PR waits on → read its state (the factory MCP's `pull_request`, else `gh pr view` with labels, checks and open threads) and answer in one line: what it waits on, who acts next
+- A change the user asks for → commit and push it at once, so the bot never reviews a stale design
+- A request outside the issue → file it as a new issue and link it; never a commit on this branch
+
 ## Report
 
 One report covering both passes, and the PR link when shipped.
