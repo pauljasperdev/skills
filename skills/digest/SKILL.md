@@ -1,6 +1,6 @@
 ---
 name: digest
-description: Rewrite the current conversation down to the critical information, shown instead of described, so Paul grasps it in one look.
+description: Rewrite the current conversation down to the critical information, shown instead of described, so Paul grasps it in one look. Every skill's report to Paul reads this way.
 disable-model-invocation: true
 ---
 
@@ -10,6 +10,7 @@ disable-model-invocation: true
 
 - Source: the open topic, from the full material (replies, code, diff, his questions), never from an earlier digest. A file, text or thread given as argument is the source instead.
 - Reply with the digest only. Keep this standard for the rest of the conversation.
+- **A skill's report**: a skill that reports per this file names what goes in; this file decides how it reads. Its result is the source, and Paul is whoever it reports to.
 
 ## 1. Choose
 

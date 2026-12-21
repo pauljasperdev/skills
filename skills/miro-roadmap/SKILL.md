@@ -30,6 +30,7 @@ The Miro board **is** the roadmap: what gets built, in which order, and why. You
 
 ## Messages
 
+- Every message reads per [digest](../digest/SKILL.md); a decision table is its picture, "yes to R1–R6 as shown?" its decision
 - "Miro board" or "GitHub Project", never bare "board"; the language of the person present, plain words
 - Background work: one message when all of it is back; nothing per subagent, nothing mid-round
 - ≤8 questions per message, one decision table per message; each question carries what is decided and your recommended answer; the Miro board link is extra

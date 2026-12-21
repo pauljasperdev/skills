@@ -62,7 +62,7 @@ Done when `list_posts` shows the short once per channel in status `scheduled`, a
 
 ### 4. Report
 
-Tell the user which short goes out when and on which channels.
+Tell the user per [digest](../digest/SKILL.md) which short goes out when and on which channels.
 
 ## Other orders
 

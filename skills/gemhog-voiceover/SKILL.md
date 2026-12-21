@@ -42,7 +42,7 @@ Done when `all_completed` is true. On `has_failures`, report the failure and wha
 
 Create the short's folder when it is missing, named as the `gemhog-content` skill says, and write its name to the card's `Ordner`. Download the generation to `<folder>/voiceover.mp3` with `curl` from its `content_url` in the status; that URL is signed and expires after two hours. A voiceover already there is replaced.
 
-Done when `ffprobe` reads a duration from the file and it is the only audio file in the folder. The card stays in **Skript**: the board has no voiceover column, and `gemhog-edit-short` moves it on to Pre-Edit. Under a production order the edit follows at once; otherwise tell Paul the duration and the flow's `url`, where he can also listen.
+Done when `ffprobe` reads a duration from the file and it is the only audio file in the folder. The card stays in **Skript**: the board has no voiceover column, and `gemhog-edit-short` moves it on to Pre-Edit. Under a production order the edit follows at once; otherwise tell Paul per [digest](../digest/SKILL.md) the duration and the flow's `url`, where he can also listen.
 
 ## Other orders
 

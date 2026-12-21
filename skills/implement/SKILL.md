@@ -71,6 +71,8 @@ Build exactly what was asked. Minimal code, verified. Every line is a liability.
 
 ## Report
 
+Per [digest](../digest/SKILL.md):
+
 - Delivered behavior
 - Open questions
 - Unverified, unreviewed, or blocked ≠ done

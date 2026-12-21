@@ -4,21 +4,14 @@ How every message to the spec owner reads, what you ask and what you decide, how
 
 ## Message form
 
+Every message reads per [digest](../digest/SKILL.md), with these lines after its decisions:
+
 ```
-**<title: the one thing, ≤8 words>**
-
-<one picture, table or ts block>
-
-<only what the block can't say: ≤3 plain sentences>
-
-1. <decision>? ➡️ <recommendation>, because <reason>
-
 Added to the Miro board: <frame> — <exactly what> (<link>)
 Where we are: Scope ✓ · Behaviour (story 2 of 4) · Architecture · Services · Interfaces · Final check → tickets
 Open: Q4 <the question in full> · Q6 … | Nothing open.
 ```
 
-- Bold is the title, nothing else; the spec owner's language and words; a new term explained the first time
 - Block per topic: architecture → ASCII per BOARD.md (Diagrams); services → the picture that fits plus ts (SKILL.md step 4); a screen → ASCII mock, or in T3 rendered HTML from [the digest template](../digest/template.html) via `html_render`; an interface → ts; behaviour → "if X, then Y"
 - A table in chat: at most 3 columns, a few words per cell; more → split it, or use a picture or a list
 - Talk in the content's words: the spec owner's terms, the step names of the Where we are line; this skill's own words (done, stop rule, D row, your call) stay inside it; an ID always with its text ("D12 (one chat per patient)"), an outside code with its source ("DKR D002")

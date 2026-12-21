@@ -29,7 +29,7 @@ The issues `/miro-tickets` filed are complete: their design was approved in `/mi
 - Order: issue number, oldest first
 - More than 6 ready → ask how many
 - Nothing ready, nothing running, every issue closed → "every issue is merged: run `/miro-tickets <board>` for the after-build check"; stop
-- Preview: show the four groups and stop
+- Preview: show the four groups per [digest](../digest/SKILL.md) and stop
 - Done: the wave fixed
 
 ## 3. Send
@@ -51,4 +51,4 @@ The issues `/miro-tickets` filed are complete: their design was approved in `/mi
 
 - Only after a verified launch: Status → In Progress (`gh project item-add`, `gh project item-edit`, re-read to verify), then T3 `link_issue` with the issue URL and the new `threadId`
 - A failed Status or link keeps the thread; report it
-- Last message: the threads sent, as their links; Waiting with blockers; Needs a human; Running. End: "after merging, run `/miro-build <board>` for the next wave"
+- Last message, per [digest](../digest/SKILL.md): the threads sent, as their links; Waiting with blockers; Needs a human; Running. End: "after merging, run `/miro-build <board>` for the next wave"

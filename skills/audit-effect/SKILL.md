@@ -10,7 +10,7 @@ metadata:
 
 Find recurring Effect practice mismatches and architectural friction, and turn each confirmed pattern family into a refactoring prompt. Representative examples establish a family; the deliverable is not a line-by-line rewrite list.
 
-Read-only: change no code, configuration, dependencies, or external systems, and run no setup, fixers, or application tests.
+Read-only: change no code, configuration, dependencies, or external systems, and run no setup, fixers, or application tests. The one file written is the audit, outside the repo.
 
 ## 1. Scope and standard
 
@@ -61,4 +61,6 @@ Write one standalone prompt per confirmed family containing:
 
 ## 4. Report
 
-Lead with the assessment and highest-value opportunities. State scope, versions, guidance used, and limits. Per family: classification, priority, mechanism and consequence, representative links, direction, exceptions, prompt. Then the coverage record and dispositions, good examples to keep, hypotheses not borne out, and Patterns rows to add for mechanisms the table missed.
+Write the full audit to one Markdown file in the system temp dir, outside the repo: scope, versions, guidance used, and limits; per family its classification, priority, mechanism and consequence, representative links, direction, exceptions, and prompt; then the coverage record and dispositions, good examples to keep, hypotheses not borne out, and Patterns rows to add for mechanisms the table missed.
+
+Report per [digest](../digest/SKILL.md): the assessment, the families by priority with the highest-value first slice, and the file's absolute path.

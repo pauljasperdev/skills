@@ -54,17 +54,8 @@ Completion criterion: the issue is linked, or the reason it is not is known.
 
 Load and follow the installed `examine-work` skill using the current environment's native syntax. When resolving skills by file, use [../examine-work/SKILL.md](../examine-work/SKILL.md). If it is unavailable, report the missing dependency; the examination remains incomplete.
 
-Pass the resolved repository root, issue number and URL, repository, current Status, full issue context, and optional milestone context. Preserve which requirements and decisions came from the issue, comments, or explicit user direction. The issue defines implementation scope; the milestone supplies broader context only. Let `examine-work` build the digest, run scouts, synthesize the technical foundation, and report readiness.
+Pass the resolved repository root, issue number and URL, repository, current Status, full issue context, and optional milestone context. Preserve which requirements and decisions came from the issue, comments, or explicit user direction. The issue defines implementation scope; the milestone supplies broader context only. Let `examine-work` run scouts, synthesize the technical foundation, and report readiness.
 
-Use this heading and metadata in place of the generic report header:
-
-```text
-# #<N> examination
-
-Issue: <link> | Repository: <owner>/<repo> | Status: <current Status>
-Milestone: <goal and this issue's role; omit when unassigned>
-```
-
-Use `examine-work`'s report structure and the verified resulting Status in the header. In its change disclosure, report the Status change and thread link, or why each was skipped, and confirm that no repository or other external-system changes were made.
+`examine-work`'s report gains: the issue as a link, its repository, the verified resulting Status, and the milestone's goal with this issue's role when one is assigned. Its change disclosure names the Status change and thread link, or why each was skipped, and that no repository or other external system changed.
 
 Completion criterion: the shared examination report preserves the verified issue context and scope, and states whether the foundation is ready or what decisions or evidence remain missing. Readiness describes the analysis, not permission to implement.
