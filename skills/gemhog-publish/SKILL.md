@@ -64,7 +64,7 @@ Done when both texts hold every source of the Videobeschreibung, the short one i
 
 ### 4. Show Paul
 
-Give him per [digest](../digest/SKILL.md), per short, the title, the slot it would take, and the sentences the short text leaves out; the texts themselves are his Videobeschreibung. Wait for his go; a correction changes the Videobeschreibung on the video's page first and the texts from it.
+Give him with `$digest`, per short, the title, the slot it would take, and the sentences the short text leaves out; the texts themselves are his Videobeschreibung. Wait for his go; a correction changes the Videobeschreibung on the video's page first and the texts from it.
 
 ### 5. Queue
 
@@ -84,7 +84,7 @@ Done when each `create_post` answer shows the metadata as sent, and `list_posts`
 
 ### 6. Record and report
 
-Set the video's `Status` to **Queued**. Tell Paul per [digest](../digest/SKILL.md) which short goes out when on which channel.
+Set the video's `Status` to **Queued**. Tell Paul with `$digest` which short goes out when on which channel.
 
 ## Other orders
 

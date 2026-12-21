@@ -4,7 +4,7 @@ How every message to the spec owner reads, what you ask and what you decide, how
 
 ## Message form
 
-Every message reads per [digest](../digest/SKILL.md), with these lines after its decisions:
+Write every message with `$digest`, plus these lines after its decisions:
 
 ```
 Added to the Miro board: <frame> — <exactly what> (<link>)

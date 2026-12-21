@@ -54,7 +54,7 @@ Implementation done. Now review it and refactor. Existing code = one draft, not 
 
 ## Report
 
-Per [digest](../digest/SKILL.md):
+With `$digest`:
 
 - Diff size before and after
 - Proposed cuts and `$effect` Patterns rows to add, each with its trade-off

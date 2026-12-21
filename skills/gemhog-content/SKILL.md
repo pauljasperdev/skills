@@ -53,7 +53,7 @@ Notion holds the content, these skills hold the rules.
 
 ## Working with Paul
 
-- **Every report to him** reads per [digest](../digest/SKILL.md); each skill names what goes in.
+- **Every report to him**: use `$digest`.
 - **His order sets the endpoint.** Talking about content is not an order to write. Up Next runs to the edited shorts; an order for one step (a Report only, a Skript only) ends with that step.
 - **Notion is written on order.** Read the target, change what was ordered, keep everything else on the page, fetch it again to confirm, then name what you changed. A new topic goes into the Content Backlog, after a search for a duplicate.
 - **On criticism,** name the passage and its correction before offering a new draft.

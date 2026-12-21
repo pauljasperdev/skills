@@ -89,7 +89,7 @@ Done when all pass.
 
 Fetch every page again to confirm.
 
-Done when every video has its card with these sections and the topic is Skripted. Under a production order (gemhog-content) the voiceover follows at once for every video, a News one first, with `gemhog-voiceover`; otherwise tell Paul per [digest](../digest/SKILL.md), per video, its hook, duration and Haltbarkeit.
+Done when every video has its card with these sections and the topic is Skripted. Under a production order (gemhog-content) the voiceover follows at once for every video, a News one first, with `gemhog-voiceover`; otherwise tell Paul with `$digest`, per video, its hook, duration and Haltbarkeit.
 
 ## Other orders
 

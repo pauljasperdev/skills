@@ -47,4 +47,4 @@ Later turns in this thread, once the PR is open. When a review bot (the factory)
 
 ## Report
 
-One report per [digest](../digest/SKILL.md) covering both passes, and the PR link when shipped.
+One report with `$digest` covering both passes, and the PR link when shipped.

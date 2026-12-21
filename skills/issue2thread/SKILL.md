@@ -43,7 +43,7 @@ Classify each candidate as `CLEAR`, `BLOCKED`, or `FAIL` from its `blockedBy` no
 
 Selection is complete when every candidate needed to fill the requested selector/count has a known blocker classification and the eligible ordering is fixed. Report any shortfall rather than filling it with blocked or unreadable issues.
 
-Preview stops here: report per [digest](../digest/SKILL.md) eligible issues, blockers, failures, and ordering without creating threads or changing issues.
+Preview stops here: report with `$digest` eligible issues, blockers, failures, and ordering without creating threads or changing issues.
 
 ## 3. Dispatch through to-worktree-thread
 
@@ -74,4 +74,4 @@ Only after a verified launch, set the issue's Status to In Progress and link it 
 
 Never change an issue for preview, blocked, existing, failed, or unverified results. On a Status or link failure, retain the thread and report it.
 
-Report per [digest](../digest/SKILL.md) every selected issue's result: its thread `link`, or why it was not dispatched (Triage, named blocker, concrete failure, unattempted).
+Report with `$digest` every selected issue's result: its thread `link`, or why it was not dispatched (Triage, named blocker, concrete failure, unattempted).

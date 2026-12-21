@@ -38,7 +38,7 @@ Investigate read-only, propose a design, report it for discussion before anythin
 
 ## 2. Report
 
-Report per [digest](../digest/SKILL.md); read it and its examples before writing. Paul wants to decide whether and how to build this.
+Report with `$digest`. Paul wants to decide whether and how to build this.
 
 What goes in:
 

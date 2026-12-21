@@ -63,4 +63,4 @@ Write one standalone prompt per confirmed family containing:
 
 Write the full audit to one Markdown file in the system temp dir, outside the repo: scope, versions, guidance used, and limits; per family its classification, priority, mechanism and consequence, representative links, direction, exceptions, and prompt; then the coverage record and dispositions, good examples to keep, hypotheses not borne out, and Patterns rows to add for mechanisms the table missed.
 
-Report per [digest](../digest/SKILL.md): the assessment, the families by priority with the highest-value first slice, and the file's absolute path.
+Report with `$digest`: the assessment, the families by priority with the highest-value first slice, and the file's absolute path.
