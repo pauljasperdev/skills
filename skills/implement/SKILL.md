@@ -67,7 +67,6 @@ Build exactly what was asked. Minimal code, verified. Every line is a liability.
   - test anti-patterns from `$tdd`
   - Effect diff: `$effect` cold review
 - Fix valid findings; rejected → keep the refuting source
-- Repeat with a fresh subagent until clean
 
 ## Report
 

@@ -43,7 +43,6 @@ Implementation done. Now review it and refactor. Existing code = one draft, not 
   - rule or constant owned twice
   - Effect diff: `$effect` cold review
 - Fix valid findings; rejected → keep the refuting source
-- Repeat with a fresh subagent until clean
 
 ## Guardrails
 
