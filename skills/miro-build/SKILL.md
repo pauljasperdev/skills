@@ -34,7 +34,7 @@ The issues `/miro-tickets` filed are complete: their design was approved in `/mi
 
 ## 3. Send
 
-- Model: the user's model, provider and options; none → `claude-opus-5-5` on `claudeAgent`, option `effort=high`
+- Model: the user's model, provider and options; none → `claude-opus-5-6` on `claudeAgent`, option `effort=high`
 - Once: `node <to-worktree-thread-dir>/scripts/t3-worktree.mjs doctor --cwd <absolute-checkout> --model <model> [--provider <id>] [--option <id=value>]`
 - Per ready issue, one at a time: re-check its blockers; then `prepare` with the same flags and this JSON on stdin, written with a JSON serializer:
 

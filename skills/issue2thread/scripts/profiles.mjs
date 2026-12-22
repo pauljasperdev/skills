@@ -4,7 +4,7 @@ const profiles = Object.freeze({
     name: "claude",
     modelSelection: Object.freeze({
       instanceId: "claudeAgent",
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       options: Object.freeze([
         Object.freeze({ id: "effort", value: "high" }),
       ]),
