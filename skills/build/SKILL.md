@@ -24,7 +24,7 @@ Two passes in one run: `implement` builds, `improve` takes the second pass; on a
 
 Only on an issue: a number given (`/build 12`) or the branch `<prefix>/<N>-<slug>`. Without an issue, stop after Improve.
 
-- Stopped in a pass on a question or a gap → comment the question on the issue, then do what the issue says for that case (a spec issue: Status Backlog); no PR
+- Stopped in a pass on a question or a gap → comment the question on the issue, end the run; no PR
 - Ship only when both passes are done, checks pass and the last review came back clean
 - Commit on the issue branch in the repo's commit style; push
 - PR to the default branch, title the issue title; body:
@@ -32,9 +32,8 @@ Only on an issue: a number given (`/build 12`) or the branch `<prefix>/<N>-<slug
   - `Closes #<N>`
   - each example from the issue's Behaviour list (E IDs) with the test that covers it
   - how it was verified; open questions, if any
-- Status → In Review: the issue tracking in the repo's docs, else [issue2thread](../issue2thread/SKILL.md)'s Issue tracking; re-read to verify
 - In T3: link the PR to this thread
-- Done: the PR is open, Status In Review verified, the PR linked
+- Done: the PR is open and linked
 
 ## 4. After the PR
 

@@ -110,5 +110,4 @@ when it shows faster>
 - Tracker: the one this repo uses, per `AGENTS.md`/`CLAUDE.md` and the docs they point to, else its existing issues and remote; unclear → ask
 - Blockers first; native blocking relation, else a `Blocked by` line
 - Attach the named milestone or parent; leave existing parents unchanged
-- State: the one the user named, else where the repo's docs put agent-filed work (inbox, triage); docs silent → ask
-- Report with `$digest`: link, state, blockers per ticket
+- Report with `$digest`: link, blockers per ticket

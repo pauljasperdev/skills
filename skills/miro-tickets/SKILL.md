@@ -9,7 +9,7 @@ disable-model-invocation: true
 The Miro board is what will be built; an issue is one slice of it, built AFK by a fresh agent from the issue and the repo alone. Your only spec source is the Miro board: no log, no scratch files, no earlier chat. The spec owner approves the cut in chat before anything reaches GitHub; design happens only in `/miro-spec`.
 
 - The contract (frames, diagrams, reads, writes) → [`../miro-spec/BOARD.md`](../miro-spec/BOARD.md)
-- Every message in [`../miro-spec/GRILL.md`](../miro-spec/GRILL.md)'s Message form; "Miro board" or "GitHub Project", never bare "board"
+- Every message in [`../miro-spec/GRILL.md`](../miro-spec/GRILL.md)'s Message form; "Miro board", never bare "board"
 
 **After a compaction**: re-read this file and BOARD.md; say in one line which step you are in before the next action.
 
@@ -40,7 +40,7 @@ The Miro board is what will be built; an issue is one slice of it, built AFK by 
 - **Breaking table change**: move readers (one slice per group of readers) → remove old (blocked by every move)
 - **Human needed**: a slice that needs a person (an account, a secret, a manual run, a review) is marked with who and what
 - **Coverage**: every E in exactly one slice; every interface and table change introduced by exactly one slice
-- In chat: one table (slice · what the user notices · blocked by · examples · human needed), the order, the critical path, the Project Status per issue (repo docs; else [issue2thread](../issue2thread/SKILL.md)'s Issue tracking)
+- In chat: one table (slice · what the user notices · blocked by · examples · human needed), the order, the critical path
 - Done: the spec owner's ok on slices, order and blockers
 
 ## 5. Write
@@ -72,7 +72,7 @@ Names: <UI word> = `<CodeName>`, from Terms
 
 - `<path>`: <why>
 
-Anything outside this list, or a real gap → comment the question here naming the spec owner, set Project Status to Backlog, end your run.
+Anything outside this list, or a real gap → comment the question here naming the spec owner, end your run.
 
 ## Out of scope
 
@@ -95,15 +95,15 @@ Anything outside this list, or a real gap → comment the question here naming t
 
 - In chat: a link to each body file and what changed since the approved cut; ok → publish
 - Repo from the header; tracker conventions from its `AGENTS.md` / `CLAUDE.md`. Blockers first: `gh issue create -R <owner>/<repo> --title … --body-file <file> --blocked-by <N,…> [--parent <N> | --milestone <name>]`; human-needed issues get the repo's label for that, if one exists
-- Project Status per step 4; re-read each issue: body, `blockedBy`, parent, Project Status
+- Re-read each issue: body, `blockedBy`, parent
 - Miro board, one write: header Issues link, board status `Ticketed`; no issue content on the board
-- Last message: per issue link, Project Status, blockers; the frontier ready to dispatch; end: "next: `/miro-build <board>`"
+- Last message: per issue link, blockers; the frontier ready to dispatch; end: "next: `/miro-build <board>`"
 - Done: every issue verified; the header links the issues; board status Ticketed
 
 ## Ticketed mode
 
 Both checks, per issue: open → the first, closed → the second.
 
-- **Board changed since**: an open issue whose copied slice differs from the board → the edited body shown in chat; ok → edit it and comment what changed; Project Status In Progress → comment only
+- **Board changed since**: an open issue whose copied slice differs from the board → the edited body shown in chat; ok → edit it and comment what changed; it has a thread or an open PR → comment only
 - **After the build**: one read-only subagent compares the merged code with each frame: every E tested, every interface as on the board, every table change in its migrations, nothing outside the board. Gaps → new slices, shown in chat as in step 4; code that should change the board instead → before → after in chat; ok → update that frame per BOARD.md, append its D row to the log folder's log.md, refresh snapshot.json, then one line naming exactly what changed
 - Done: every gap is a filed issue or an approved board change
