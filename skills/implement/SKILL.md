@@ -16,7 +16,7 @@ Build exactly what was asked. Minimal code, verified. Every line is a liability.
 - Handoffs and agent suggestions ≠ requirements
 - Conflict with user decisions or verified source → explain, ask
 - Unclear requirement → ask before building that part
-- Authorized: code changes + local checks. Not: deploy, publish, issue or Status updates, sessions, worktrees
+- Authorized: code changes + local checks. Not: deploy, publish, issue updates, sessions, worktrees
 
 ## 2. Design
 

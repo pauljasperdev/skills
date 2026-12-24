@@ -1,4 +1,4 @@
 interface:
   display_name: "Examine GitHub Issue"
   short_description: "GitHub issue context and shared work examination"
-  default_prompt: "Use $examine-issue to set one GitHub issue to In Progress, examine its repository read-only, and report the problem, proposed solution, core approach with key code, verification, and a brief plain-language summary."
+  default_prompt: "Use $examine-issue to examine one GitHub issue against its repository read-only, and report the problem, proposed solution, core approach with key code, verification, and a brief plain-language summary."
