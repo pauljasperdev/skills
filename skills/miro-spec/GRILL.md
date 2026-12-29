@@ -33,7 +33,7 @@ Added to the Miro board: <frame> — <exactly what> (<link>)
 
 ## Answers
 
-- "ok" to a message → the thing shown and every recommendation in it are approved, except what the reply names ("ok, but 2: per user") and each My addition that SKILL.md (Every step) keeps out; each item is confirmed once and never asked again
+- "ok" to a message → the thing shown and every recommendation in it are approved, each My addition included, except what the reply names ("ok, but 2: per user"); each item is confirmed once and never asked again
 - "You decide" → your recommendation, D row quoting "you decide"
 - "What?" → once more as a concrete case or picture; a second "what?" → parked
 - A non-technical person present → behaviour only; technical items wait for the spec owner

@@ -48,7 +48,7 @@ disable-model-invocation: true
 - **Nothing to change** → one line: "No table changes — ok?"
 - **Late scope**: an addition after Scope's ok comes with a cost line (what it adds, to which steps) before its yes
 - **Smallest first**: every step's first proposal is the smallest version that solves the Problem, built from what the repo has, a library ships or a product sells; it grows on the spec owner's word
-- **My addition**: a story, screen, service, table, setting or threshold that the asked-for behaviour works without, a reviewer's idea included, gets its own line: `My addition: <what> · costs <what it adds to build and run>`. It goes in when the reply names it, or says ok to a message holding only that; otherwise it is out, as a Rejected D row
+- **My addition**: a story, screen, service, table, setting or threshold that the asked-for behaviour works without, a reviewer's idea included, gets its own line: `My addition: <what> · costs <what it adds to build and run>`. The spec owner's ok puts it in; a reply that passes over it (another topic, a question back) leaves it out, and it is logged as in only with the ok quoted
 - **House rules**: the repo's `AGENTS.md` / `CLAUDE.md` bind every draft; they stay in the repo, off the board
 
 ## Log
