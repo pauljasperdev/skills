@@ -2,7 +2,7 @@
 
 The contract miro-spec and miro-tickets both follow: one Miro board per spec, holding only what the spec owner approved in chat; frames, diagrams, and the Miro MCP mechanics.
 
-Mechanics carry a source. **verified**: seen working in a real call. **spec**: stated by Miro's composer guidance or docs, never exercised; on first use check the read-back, then correct this file. New findings go to the log folder's miro-notes.md; the session's end merges them here.
+Mechanics carry a source. **verified**: seen working in a real call. **spec**: stated by Miro's composer guidance or docs, never exercised; on first use check the read-back.
 
 ## Layout
 
@@ -44,7 +44,7 @@ Example: a coder asks a chat about one patient's documents (roles, never real pe
 
 - **In chat**: ASCII in a code block (or rendered HTML), ≤10 boxes, a verb on every arrow
 - **On the Miro board**: the approved chat diagram node for node, edge for edge; native shapes and connectors in one `<g data-diagram>`, never an image; ≤12 nodes, ≤15 edges; a column grid, one column per layer (callers left, stores right), explicit x/y; unchanged services may be grouped into one node, a changed one never
-- Node: the code name, one line; line 2 `new`, `changed` or `removed` (`chat<br>new`); no line 2 = unchanged
+- Node: the code name, one line; line 2 `new`, `changed` or `removed` (`chat<br>new`); no line 2 = unchanged; anything else on line 2 (`new · webAccess: Open`, `changed (in review)`) makes mapparse exit 1 "unknown label part" (verified)
 - Arrow: from the one who acts to the one acted on; label a verb, then ` · new|changed|removed` (`streams answer · new`); keep `+` and apostrophes out of labels (stored double-escaped, verified)
 - Colour repeats the text, fill/stroke: unchanged `#DDDDD8`/`#A8A8A0`, changed `#FFE86D`/`#CBB333`, new `#B3E65F`/`#84AC43`; removed arrow `#A8A8A0` dashed `5,5`
 - Infra: each environment or account a `containers-generic` stencil titled with its name, its processes and stores inside; a repeat is its own node, never a self-loop
@@ -75,10 +75,11 @@ Tools: `mcp__miro__*` (also `mcp__claude_ai_Miro__*`). `miro_url` = the board UR
 
 ### Writes
 
-- One background write agent at a time; oks arriving meanwhile wait for the next batch. Brief: the exact block shown in chat (diagram, table, ts, cards) with its D rows, translated 1:1, nothing added; the frames it may touch, board-ids.json, the log folder, "append new mechanics to miro-notes.md". It returns what landed per item; you set each D row's Board cell
+- One background write agent at a time; oks arriving meanwhile wait for the next batch. Brief: the exact block shown in chat (diagram, table, ts, cards) with its D rows, translated 1:1, nothing added; the frames it may touch, board-ids.json, the log folder. It returns what landed per item; you set each D row's Board cell
 - Every write: check `success`, `failed_items`, `skipped` (any entry = failure); `success: true` alone proves nothing
 - Deleting, creating and shrinking a frame: three separate calls in that order; a shrink in the call that creates its children fails "child outside bounds"; a shrink can also be ignored silently: check the read (verified)
 - Ids go to board-ids.json after each write; never invent or remember a `data-miro-id`
+- A server restart can cut a call: before re-creating, `canvas_search` the frame title and a unique text to see what landed (verified)
 
 ### Read
 
@@ -86,8 +87,9 @@ Tools: `mcp__miro__*` (also `mcp__claude_ai_Miro__*`). `miro_url` = the board UR
 - Text extracted with python, diagrams through mapparse, code verbatim; never raw SVG in the main context
 - A large read (from ~58 KB) comes back as a file `{success, message, svg}`; a smaller one inline: write it to a file yourself before mapparse (verified)
 - "N connectors left out" counts other containers' connectors; ignore it when mapparse counts match (verified)
-- No ids → `canvas_search(result_mode="areas", patterns=[frame titles])`, keep `type: frame` with the exact title; `result_mode="matches"` finds table cells, connector labels, code (inside `<…>` only with `re:<name>`); table bounds come back 1×1: never place by search bounds (verified)
-- `result_svg` and a later read can disagree on rendered heights (a headline 96 vs 188): trust the read, size frames from it (verified)
+- No ids → `canvas_search(result_mode="areas", patterns=[frame titles])`, keep `type: frame` with the exact title (titles may repeat without warning: two hits → pick by board-ids.json); `result_mode="matches"` finds table cells, connector labels, code (inside `<…>` only with `re:<name>`); table bounds come back 1×1: never place by search bounds (verified)
+- `result_svg` and a later read can disagree on rendered heights (a headline 96 vs 188), and `result_svg` echoes a nonsense diagram container transform after a move or resize: trust the read, size frames from it (verified)
+- A scoped read (all four `scope_*`, no `widget_ids`) of an empty area returns `item_count: 0`: check a frame's grow area is free before growing it (verified)
 
 ### Create
 
@@ -99,39 +101,48 @@ Tools: `mcp__miro__*` (also `mcp__claude_ai_Miro__*`). `miro_url` = the board UR
 ### Update
 
 - Frame content: the frame's `<g data-miro-id transform data-frame>` with its background rect, holding only what changes; a child update without its frame `<g>` and rect fails; changed element with its `data-miro-id`, omitted attributes keep their value; add = no `data-miro-id`; a bare `<g data-miro-id>` is skipped (verified)
-- Frame resize: `<g data-miro-id transform data-frame><rect data-type="frame" width height/></g>` (verified)
+- Frame resize or move: `<g data-miro-id transform data-frame><rect data-type="frame" x="0" y="0" width height/></g>`; a move carries all children, connectors stay attached (verified)
 - Shapes: send `x`, `y`, `width`, `height` together; only `y` or only `height` is ignored with `success: true`; a stub with only those keeps fill, rx and content. Stroke width ≥2; `1` fails the whole call (verified)
 - A textArea moves to another frame by restating it inside that frame's `<g>`; a diagram container cannot change frame, only move inside it; resize it with `<g data-miro-id data-diagram data-width data-height transform/>` inside its frame (verified)
-- Delete, after the spec owner's ok: widget stub `data-deleted="true"` (verified); row `<tr data-record-id data-deleted="true"/>` (spec)
+- Delete, after the spec owner's ok: widget stub `data-deleted="true"` with its type marker (`<textArea>`, `<rect data-type="sticky">`, `<g data-type="stencil" data-element>`, `<g data-diagram>`, `<line>`, `<foreignObject data-type="table">`; circles as `<rect>`) (verified); row `<tr data-record-id data-deleted="true"/>` (verified)
+- Deleting a frame keeps its children, and a parent and its child in one call are refused ("Visible widget … in a hidden parent"): connectors first, then one call per level from the deepest up, frames last (verified)
+- One update can grow a diagram and its stencils, move nodes, add nodes and re-point a connector to a node created in the same call (verified)
 
 ### Text
 
 - textArea: no `<edit>` (refused); a stub with `data-miro-id` + new body replaces the body, keeps font, size, position; a stub with `x`/`y` and an empty body moves it and keeps its body (verified)
-- Escape `&`, `<`, `>`, `=>` as `=&gt;`; one raw `&` fails the call (spec). A literal `<x>` in a textArea needs `&amp;lt;x&amp;gt;`: `&lt;x&gt;` is stripped as a tag (verified)
-- `<text>` reads back as a textArea; a body wholly in `<b>` reads back plain with `font-weight="bold"`; plain URLs come back wrapped in `<a href>` (verified)
+- Escape `&`, `<`, `>`, `=>` as `=&gt;`; one raw `&` fails the call (spec); plain `"` and `'` pass as is in textAreas, cells and code (verified). A literal `<x>` in a textArea needs `&amp;lt;x&amp;gt;`: `&lt;x&gt;` is stripped as a tag (verified)
+- `<text>` reads back as a textArea, its y is the baseline (90 px at y 154 spans 63–192); a body wholly in `<b>` reads back plain with `font-weight="bold"`; plain URLs in textAreas and shape labels come back wrapped in `<a href>` (verified)
 - Noto Sans: 67 bold one line 96 tall, ~42 chars per 1632 width (37 in 1472, 47 in 2368); 28 one line 40, ~95 chars per 1472; 18 ~25.5 px per line (verified)
 - Region title on a shape: `data-content="&lt;b&gt;Label&lt;/b&gt; · text"` with `data-text-align="left"`, `data-text-align-vertical="top"`; inner shapes 40 below its top (verified)
 - Emoji render in shapes and stencil titles; an untitled stencil shows "Generic group": title it, or `&#8203;` (verified)
+- `<foreignObject data-type="doc" data-scale="1.5">` with a markdown body works inside a frame `<g>`, reads back verbatim, takes `<edit>`; `<foreignObject data-type="textArea">` is refused (verified)
 
 ### Tables
 
-- Never frame children, even placed inside one; read, update and move by the table's own id; moving a frame moves its tables by id in the same update (`<foreignObject data-type="table" data-miro-id x y/>`) (verified)
+- Never frame children, even placed inside one; read, update and move by the table's own id; moving a frame moves its tables by id in the same update (`<foreignObject data-type="table" data-miro-id x y/>`); create them outside every frame `<g>` at absolute x/y (verified)
 - Width ≈ 225 per column + 184 (4 → 1084, 6 → 1534); height ≈ 180 + 56 per row, more for wrapped cells; size attributes ignored, `data-scale` only (verified)
-- Row add or update: restate only the `<th data-field-id>` of the columns sent + `<tr>` (new: no id; change: `data-record-id`); empty `<td></td>` accepted; a select cell equals an option label exactly (verified)
+- `data-scale` applies at create or on a body-less `<foreignObject data-type="table" data-miro-id data-scale/>`; 1.75 matches 28 px text. Scaled bounds are unstable: `result_svg` and reads flip between formula and 1493×scale width and lag a row in height; lay out from the larger, +98 per row at 1.75; longer cells leave the bounds unchanged (verified)
+- Row add or update: restate only the `<th data-field-id>` of the columns sent + `<tr>` (new: no id; change: `data-record-id`); empty `<td></td>` accepted; a select cell equals an option label exactly; rows count as one table update ("0 created, 1 updated") (verified)
 - Select options are create-only and read back as hex (green `#79e49b`, orange `#ffbd83`); a restated select `<th>` must carry its read-back `data-options`, else every select cell is refused (verified)
 - Dates ISO: `2026-12-19` reads back `2026-12-19T00:00:00+00:00` (verified)
+- One table write per call, nothing else in it: a call that added one row and also created a code widget in a frame left only the new row, 31 others gone (seen once, cause unknown). Keep a copy of all rows in the log folder and compare the row count in `result_svg` after every write; restored rows get new record ids (verified)
+- Row delete `<tr data-record-id data-deleted="true"/>` works next to row changes in one call (verified)
+- Delete a column: `<th data-field-id data-deleted="true">` with an empty tbody (verified)
 
 ### Diagrams and connectors
 
 - Local ids are unique across the whole document: a reused id makes another diagram's connectors attach to these nodes and land in the wrong container, with `success: true`; colliding nodes come back without `data-miro-id`. After every write check each connector's ends sit in its own container (verified)
 - Connector ends: widgets in the same document or read-back `m<id>`s, never frames. A new connector to an existing node needs that node as a stub (`<rect id="m<id>" data-miro-id data-content/>`) inside the container's `<g data-miro-id data-diagram>`; a bare `m<id>` end is skipped as "endpoint unresolved" with `success: true` (verified)
 - Relabel: restate the connector in full with both node stubs; one `m<id>` end and one new end re-points it; start = end is refused (verified)
-- `containers-generic` stencils nest (4 levels); resize with `<rect data-type="container" x="0" y="0" width height/>` inside the stencil's `<g data-miro-id data-type="stencil" data-element transform>` (verified)
+- A node changes through each ancestor stub: frame `<g>` > `<g data-miro-id data-diagram data-width data-height transform>` > stencil `<g>`s > `<rect data-miro-id x y width height>`; fill/stroke alone recolours and keeps text; connectors stay attached when nodes move or resize (verified)
+- `containers-generic` stencils nest (4 levels); a new `<rect id>` inside a stencil's stub lands in it; resize with `<rect data-type="container" x="0" y="0" width height/>` inside the stencil's `<g data-miro-id data-type="stencil" data-element transform>` (verified)
 - The read-back has no route geometry: routing is checked by layout only (verified)
 
 ### Code
 
-- `<rect data-type="custom-widget" data-widget-type="code" data-language="typescript" data-title="<service>">…</rect>`; generics escaped (`Effect&lt;Turn, …&gt;`); `<edit><old>…</old><new>…</new></edit>` works; a stub with `data-miro-id` and a full body replaces it (verified)
+- `<rect data-type="custom-widget" data-widget-type="code" data-language="typescript" data-title="<service>">…</rect>`; generics escaped (`Effect&lt;Turn, …&gt;`); `<edit><old>…</old><new>…</new></edit>` works; a stub with `data-miro-id` and a full body replaces it; several `<edit>`s per stub apply; `<new>` with a literal newline inserts a line, an `<old>` spanning one removes it; `data-title` changes in place (verified)
+- An `<edit>` or full-body replacement can shrink the widget, even with height in the same stub: check each edited widget's height in the read, restore with an empty-body resize stub in a separate call (verified)
 - Reads back `data-language="TypeScript"`, no `data-rendered-bounds`: size it yourself, 20 per line + 80 tall; a resize stub with an empty body keeps the body (verified)
 - `result_svg` leaves out each body that landed exactly as sent; a read returns it (verified)
 

@@ -49,7 +49,7 @@ Steps 3, 5 and 6 end the same way: one agent writes that step's frames plus the 
 
 - Link given → **resume**: full read per BOARD.md (Read); every comment, hotspot and note per BOARD.md (Async input); board status Agreed and the user brings a change → step 8; else continue at the first step not Done
 - Else **new**: create per BOARD.md (Create); only the Header frame now: title, board status Drafting, as of today, repos, the rest `to ask`; other frames come with their content
-- Log folder `~/.miro-roadmap/<board id>/`: `log.md`, `facts.md`, `board-ids.json`, `miro-notes.md`; it outlives compaction, reboots and worktrees
+- Log folder `~/.miro-roadmap/<board id>/`: `log.md`, `facts.md`, `board-ids.json`; it outlives compaction, reboots and worktrees
 - Resources (plans, issues, docs, notes): read; listed in facts.md; their content is proposals until a human confirms it
 - Done: Miro board open, header current, log folder exists, Open read
 
@@ -132,6 +132,5 @@ A change arrives: new information, a slip, a new idea, a finished item.
 When the person leaves, or nothing on the frontier is theirs; after pending writes land:
 
 - Mid-step: log.md stays the record; only Open rows for other owners go to the Miro board now
-- miro-notes.md merged into BOARD.md (Mechanics, marked verified); tell the user BOARD.md changed
 - Tell them: decided this session (count, frame links); Open per owner; next: `/miro-roadmap <board>` with `<owner>` on `<items>`, or, once Agreed, the next cadence date
 - Done: the next session can start from the Miro board and the log folder alone

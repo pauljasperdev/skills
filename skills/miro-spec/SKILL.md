@@ -13,7 +13,7 @@ disable-model-invocation: true
 
 - **Chat**: where the spec owner reviews and decides, at every step, architecture and interfaces included. You dig out every fact, work out the plan, and bring it **one thing at a time**: one diagram, one service list, one interface; back and forth until ok.
 - **Miro board**: the truth, what will be built. An item enters it only after the spec owner's ok in chat; after each write you name exactly what you added. `/miro-tickets` reads only the Miro board.
-- **Log folder** `~/.miro-spec/<board id>/`: `log.md` (template below), `facts.md` (each fact with `path:line` or URL), `board-ids.json`, `snapshot.json` (the board's text after your last write), `miro-notes.md`, the Miro grammar files, `interfaces.ts`. It outlives compaction, reboots and worktrees.
+- **Log folder** `~/.miro-spec/<board id>/`: `log.md` (template below), `facts.md` (each fact with `path:line` or URL), `board-ids.json`, `snapshot.json` (the board's text after your last write), the Miro grammar files, `interfaces.ts`. It outlives compaction, reboots and worktrees.
 
 **After a compaction**: re-read this file and log.md; say in one line which step you are in before the next action.
 
@@ -136,5 +136,4 @@ Interfaces are what crosses between services: service shapes, schemas, events, e
 ## End of the session
 
 - snapshot.json holds the board's text after your last write
-- miro-notes.md merged into BOARD.md (Mechanics, verified) in the skill's source checkout (`~/dev/skills/skills/miro-spec/`), else this copy; tell the spec owner BOARD.md changed
 - Last message: what was added to the Miro board this session (frames, links), parked questions, the open ones, the next step

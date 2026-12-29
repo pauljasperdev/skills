@@ -2,7 +2,7 @@
 
 The contract miro-roadmap follows: one Miro board per roadmap; layout, readability, IDs, marks, frames, and the Miro MCP mechanics.
 
-Mechanics carry a source. **verified**: seen working in a real call. **spec**: stated by Miro's composer guidance or docs, never exercised. First use of a spec mechanic: check the read-back, then correct this file. New findings during a session go to the log folder's miro-notes.md; session end merges them here.
+Mechanics carry a source. **verified**: seen working in a real call. **spec**: stated by Miro's composer guidance or docs, never exercised. First use of a spec mechanic: check the read-back.
 
 ## Layout
 
@@ -91,7 +91,7 @@ Tools: `mcp__miro__*` (also `mcp__claude_ai_Miro__*`). `miro_url` = the board UR
 
 ### Writes and reads
 
-- One agent per phase-end write, in the background, one batched `canvas_update_from_svg` where it fits (verified: 9 frames + rows in 5 tables, ~25k chars, one call); the brief names the frames it may touch, the log folder, and "append new mechanics to miro-notes.md"
+- One agent per phase-end write, in the background, one batched `canvas_update_from_svg` where it fits (verified: 9 frames + rows in 5 tables, ~25k chars, one call); the brief names the frames it may touch and the log folder
 - Every write: check `success`, `failed_items`, `skipped` (any entry = failure); `success: true` alone proves nothing: Miro skips an unresolved connector and still returns it (verified)
 - Full read only at resume and review: text extracted with python; never raw SVG in the main context. A read too large comes back as a file `{success, message, svg}` (verified)
 - Ids go to board-ids.json after each write; never invent or remember a `data-miro-id`
