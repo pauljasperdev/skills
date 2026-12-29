@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Miro Build
 
-The issues `/miro-tickets` filed are complete: their design was approved in `/miro-spec`, so each thread builds straight away, with no examination. One run sends out one wave; after the spec owner merges, the next run sends out the issues those merges unblocked.
+The issues `/miro-tickets` filed are complete: their design was approved in `/miro-spec`, so each thread builds straight away, with no examination. One run sends out one wave; after the spec owner merges, the next run sends out the issues those merges unblocked. On request, an issue is stacked on its blocker's open PR instead of waiting for the merge.
 
 - Threads: sibling [`to-worktree-thread`](../to-worktree-thread/SKILL.md) creates and verifies them; each runs sibling [`build`](../build/SKILL.md), which ends with a PR. Missing → report the missing dependency and stop
 - Ready and blocked: [`issue2thread`](../issue2thread/SKILL.md)'s Issue tracking section, read only for its rules
@@ -26,22 +26,24 @@ The issues `/miro-tickets` filed are complete: their design was approved in `/mi
 - **Needs a human** (the body's `Needs a human:` line): not sent; listed with who and what
 - **Waiting**: blocked (named blockers), or a builder's question to the spec owner is unanswered on the issue: link it
 - **Running**: has a T3 thread or an open PR: name it
+- **Can be stacked**: its only open blocker has an open PR: name that PR; sent when the user asks to stack
 - Order: issue number, oldest first
 - More than 6 ready → ask how many
 - Nothing ready, nothing running, every issue closed → "every issue is merged: run `/miro-tickets <board>` for the after-build check"; stop
-- Preview: show the four groups with `$digest` and stop
+- Preview: show the five groups with `$digest` and stop
 - Done: the wave fixed
 
 ## 3. Send
 
 - Model: the user's model, provider and options; none → `claude-opus-5-6` on `claudeAgent`, option `effort=high`
 - Once: `node <to-worktree-thread-dir>/scripts/t3-worktree.mjs doctor --cwd <absolute-checkout> --model <model> [--provider <id>] [--option <id=value>]`
-- Per ready issue, one at a time: re-check its blockers; then `prepare` with the same flags and this JSON on stdin, written with a JSON serializer:
+- Per ready issue, one at a time: re-check its blockers (stacked: the blocker's PR is still open); then `prepare` with the same flags and this JSON on stdin, written with a JSON serializer:
 
 ```json
 {"cwd":"<absolute-checkout>","title":"#<N> — <issue title>","branchLabel":"<N>-<issue title>","dedupeKey":"#<N> — ","prompt":"/build <N>"}
 ```
 
+- Stacked: add `"baseBranch":"<the blocker's PR branch>"`, prompt `/build <N>, stacked on <that branch>`
 - Codex threads: prompt `$build <N>`. The dedupe key matches threads `issue2thread` opened, so an issue already in a thread is never sent twice
 - `existing` → report it, next issue. `launch` → `t3_thread_launch` unchanged, verify per `to-worktree-thread`
 - An error with one issue → next issue; an auth, provider or launcher error → stop, the rest unsent
@@ -51,4 +53,4 @@ The issues `/miro-tickets` filed are complete: their design was approved in `/mi
 
 - Only after a verified launch: T3 `link_issue` with the issue URL and the new `threadId`
 - A failed link keeps the thread; report it
-- Last message, with `$digest`: the threads sent, as their links; Waiting with blockers; Needs a human; Running. End: "after merging, run `/miro-build <board>` for the next wave"
+- Last message, with `$digest`: the threads sent, as their links; Can be stacked; Waiting with blockers; Needs a human; Running. End: "after merging, run `/miro-build <board>` for the next wave"

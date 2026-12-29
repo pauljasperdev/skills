@@ -35,12 +35,13 @@ The Miro board is what will be built; an issue is one slice of it, built AFK by 
 
 ## 4. Cut
 
-- **Slice 1**: the thinnest working path end to end that also lands every shared type, every adds-only migration and each breaking change's add-new step; every other slice is blocked by it
-- **Then tracer bullets**: each a thin path through every service it needs, one fresh session, verifiable alone; extra blockers only along an Architecture arrow; prefer a wide frontier
-- **Breaking table change**: move readers (one slice per group of readers) → remove old (blocked by every move)
+- **One slice = one small PR**: one change, said in one sentence, reviewed in one sitting, tested alone. Tables, a service, its callers and its screen are usually separate slices
+- **Merges alone**: main stays shippable after every slice; unfinished work stays hidden the way the repo's `AGENTS.md` says, else backend first and the entry point (route, button, menu item) last
+- **Shared types and tables** come with the first slice that uses them; blockers only where a slice needs another's code; prefer a wide frontier
+- **Breaking table change**: add new → move readers (one slice per group of readers) → remove old (blocked by every move)
 - **Human needed**: a slice that needs a person (an account, a secret, a manual run, a review) is marked with who and what
 - **Coverage**: every E in exactly one slice; every interface and table change introduced by exactly one slice
-- In chat: one table (slice · what the user notices · blocked by · examples · human needed), the order, the critical path
+- In chat: one table (slice · what the user notices, or "hidden" · blocked by · examples · human needed), the order, the critical path
 - Done: the spec owner's ok on slices, order and blockers
 
 ## 5. Write

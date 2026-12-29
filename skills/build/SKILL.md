@@ -37,7 +37,9 @@ Only on an issue: a number given (`/build 12`) or the branch `<prefix>/<N>-<slug
 - Blocked → comment what is missing on the issue, end the run; no PR
 - Ship only when both passes are done, checks pass and no valid finding is left unfixed
 - Commit on the issue branch in the repo's commit style; push
-- PR to the default branch, title the issue title; body:
+- One small PR: one change, reviewed in one sitting. An issue that outgrows it → a [GitHub stack](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs): each PR's base is the branch of the PR below, each merges with unfinished work hidden the way the repo says, the top one closes the issue
+- Base: the default branch, or the branch the prompt says to stack on; the PR joins that PR's stack (T3's `pull_request_create` with `base` does it, else `gh stack link`)
+- Title: the issue title; body:
   - what changed, ≤5 lines
   - `Closes #<N>`
   - each example from the issue's Behaviour list (E IDs) with the test that covers it
@@ -51,6 +53,7 @@ Later turns in this thread, once the PR is open.
 
 - Follow the Review section of the repo's AGENTS.md. Without one, leave findings and failing checks to the repo's review bots until the user asks
 - Enable auto-merge only when the user asks
+- In a stack, GitHub retargets the PRs above a merged one; a change to a lower PR → rebase the ones above it and push
 - What the user asks for goes into this PR: commit and push it at once, so the bot never reviews a stale design; a feature of its own → offer an issue
 
 ## Report
