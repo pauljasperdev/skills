@@ -10,10 +10,18 @@ metadata:
 
 Two passes in one run: `implement` builds, `improve` takes the second pass; on an issue, a PR ships it. Both are sibling skills; missing → report the missing dependency and stop.
 
+## Finalize
+
+Overrides every ask, propose and open question in `implement` and `improve`.
+
+- Decide open choices yourself; stated outcomes and interfaces are fixed, mechanisms aren't
+- Apply every valid finding and cut in this run; reject the rest with a reason
+- Blocked = missing access, an unauthorized destructive step, a contradictory request, or a stop the issue names
+
 ## 1. Implement
 
 - Follow [implement](../implement/SKILL.md) in full, including its Review
-- Stopped on a question or blocked → on an issue, Ship's first bullet; give implement's Report and stop; improve waits for the answer
+- Blocked → on an issue, Ship's first bullet; give implement's Report and stop
 - Done: implement's Report written
 
 ## 2. Improve
@@ -24,14 +32,14 @@ Two passes in one run: `implement` builds, `improve` takes the second pass; on a
 
 Only on an issue: a number given (`/build 12`) or the branch `<prefix>/<N>-<slug>`. Without an issue, stop after Improve.
 
-- Stopped in a pass on a question or a gap → comment the question on the issue, end the run; no PR
-- Ship only when both passes are done, checks pass and the last review came back clean
+- Blocked → comment what is missing on the issue, end the run; no PR
+- Ship only when both passes are done, checks pass and no valid finding is left unfixed
 - Commit on the issue branch in the repo's commit style; push
 - PR to the default branch, title the issue title; body:
   - what changed, ≤5 lines
   - `Closes #<N>`
   - each example from the issue's Behaviour list (E IDs) with the test that covers it
-  - how it was verified; open questions, if any
+  - how it was verified; choices made, if any
 - In T3: link the PR to this thread
 - Done: the PR is open and linked
 
@@ -46,4 +54,4 @@ Later turns in this thread, once the PR is open.
 
 ## Report
 
-One report with `$digest` covering both passes, and the PR link when shipped.
+One report with `$digest` covering both passes, choices made, and the PR link when shipped. No questions or follow-ups unless blocked.
