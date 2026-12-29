@@ -33,7 +33,7 @@ disable-model-invocation: true
 4  Services       the code services: one picture, ts shapes       ──ok──► Services
    Data           each table change: adds-only or breaking        ──ok──► Data
 5  Interfaces     one service at a time                           ──ok──► Interfaces
-6  Final check    fresh reviewer; findings one at a time          ──ok──► Ready for tickets
+6  Final check    fresh reviewer: what can go, then what is missing ─ok─► Ready for tickets
    /miro-tickets  slices, order, blockers                         ──ok──► GitHub
 ```
 
@@ -47,7 +47,8 @@ disable-model-invocation: true
 - **Going back**: a later step shows an approved item must change → before → after in chat, with every frame it touches; ok → update all of them; D row `Replaces: Dn`. Board status `Ready for tickets` → back to `Drafting`, the final check again on those frames; `Ticketed` → stays, next `/miro-tickets <board>` updates the issues
 - **Nothing to change** → one line: "No table changes — ok?"
 - **Late scope**: an addition after Scope's ok comes with a cost line (what it adds, to which steps) before its yes
-- **Lean**: after "lean", "fast" or the like, recommend the option that builds less
+- **Smallest first**: every step's first proposal is the smallest version that solves the Problem, built from what the repo has, a library ships or a product sells; it grows on the spec owner's word
+- **My addition**: a story, screen, service, table, setting or threshold that the asked-for behaviour works without, a reviewer's idea included, gets its own line: `My addition: <what> · costs <what it adds to build and run>`. It goes in when the reply names it, or says ok to a message holding only that; otherwise it is out, as a Rejected D row
 - **House rules**: the repo's `AGENTS.md` / `CLAUDE.md` bind every draft; they stay in the repo, off the board
 
 ## Log
@@ -86,7 +87,7 @@ Built up over two or three messages, redialled through questions until ok:
 
 - **Problem**: the requester's words verbatim when given, else the spec owner's
 - **Where we are · where we go**: a few lines each
-- **In / out**: a table of build pieces (piece · exists or new · in or out, recommended); out = what a reader would expect, dropped on purpose, with why
+- **In / out**: a table of build pieces (piece · exists, bought or new · in or out, recommended); out = what a reader would expect, dropped on purpose, with why
 - **What someone will notice is different**: one sentence; it becomes the Header's goal
 - **Must keep working**: a list
 - Done: all five ok'd and on the Scope frame
@@ -121,17 +122,20 @@ Interfaces are what crosses between services: service shapes, schemas, events, e
 
 1. **Draft**: one drafter subagent, continued with SendMessage, writes the shared contract first (ids, shared structs, events, errors), then one service at a time, at most one ahead of the one shown. More than 5 services → per-service drafters, each importing the approved contract. Brief: the approved board content, facts.md, Rejected rows, house rules, the repo's patterns and real type names
 2. Every failure example becomes a typed error or is designed away (say which); illegal states become tagged unions; note who may call it and what could leak
+   - Each new service, type, helper or variable names the closest thing the repo, a library or the platform already ships, read in its source or docs, and why that isn't enough; it is enough → use it, the new one goes
 3. Optional, once per draft: `tsc --noEmit` on `interfaces.ts` in the log folder, importing real repo types through a tsconfig beside it that extends the repo's
 4. **Review**: a fresh subagent with `$codebase-design` (+ `$effect-design` for Effect code) judges the interfaces only, never runtime; at most 2 rounds; its facts you fix, its questions go to the spec owner; what is left after round 2 → the builder's call if below the stop rule, else one question
-5. **Show** the shared contract first, then one service per message, ≤30–40 lines in one ts block (a larger contract split: ids, structs, events, errors): how a caller uses it (3–5 lines) → signature → data structs → errors
+5. **Show** the shared contract first, then one service per message, ≤30–40 lines in one ts block (a larger contract split: ids, structs, events, errors): one real caller with its file path, before → after (only after when the caller is new) → signature → data structs → errors; under it, one line per new thing: what already ships and why it isn't enough
 - Done: the shared contract and every service ok'd and on the Interfaces frame; every failure example maps to an error or "designed away"
 
 ## 6. Final check
 
-- A fresh read-only subagent that never saw the chat or the log; it gets the Miro board as read (BOARD.md, Read) and the repo. It checks: every example traces to an interface or a table; one name per thing across frames, Terms, glossary and code; how do we see it working; how do we roll back. Findings graded blocker · should · nit
-- One finding per message with your fix; the nits together as one item; fixes follow going back
+- A fresh read-only subagent that never saw the chat or the log; it gets the Miro board as read (BOARD.md, Read) and the repo. It answers in this order:
+  1. What can go: every story, service, table, setting and interface the Problem is solved without
+  2. What is missing: every example traces to an interface or a table; one name per thing across frames, Terms, glossary and code; how do we see it working; how do we roll back. Graded blocker · should · nit
+- The cuts first, as one message; then one finding per message with the smallest fix, a fix that adds a piece being a My addition; the nits together as one item; fixes follow going back
 - "How we see it working" and "how we roll back", once ok'd → the Scope frame
-- Done: no blocker or should left; the spec owner's ok → board status `Ready for tickets <date> @ <commit>`; next: `/miro-tickets <board>`
+- Done: every cut decided; no blocker or should left; the spec owner's ok → board status `Ready for tickets <date> @ <commit>`; next: `/miro-tickets <board>`
 
 ## End of the session
 

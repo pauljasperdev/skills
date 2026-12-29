@@ -35,8 +35,9 @@ Implementation done. Now review it and refactor. Existing code = one draft, not 
 
 ## 3. Review
 
-- Fresh subagent (`$subagents`): diff + request, not your reasoning
+- Fresh subagent (`$subagents`): diff + request + the goal in one sentence, not your reasoning
 - Check:
+  - what the goal works without, requested mechanisms included
   - code in the wrong module or package
   - details leaking across interfaces (storage, vendor types, config, env, internal errors)
   - dependency direction, reaching into internals

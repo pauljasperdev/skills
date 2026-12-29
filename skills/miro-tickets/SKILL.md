@@ -65,14 +65,15 @@ Needs a human: <who, what> ← only when marked
 <copied verbatim from the Interfaces frame: what this slice builds, then what it uses>
 ```
 
+Shared: <each name above another slice uses> → <that slice's issue title>
 Data: <table change and its step, from the Data frame>
 Names: <UI word> = `<CodeName>`, from Terms
 
-## May touch
+## Likely files
 
 - `<path>`: <why>
 
-Anything outside this list, or a real gap → comment the question here naming the spec owner, end your run.
+A hint: change whatever the goal needs. A missing decision only the spec owner can make → comment the question here naming them, end your run.
 
 ## Out of scope
 
@@ -87,7 +88,7 @@ Anything outside this list, or a real gap → comment the question here naming t
 
 ## 6. Cold read
 
-- A fresh subagent with the drafts and read access to the repo, nothing else. Returns every question it would ask before building, every example no test can check, every open choice, every file it would need outside May touch
+- A fresh subagent with the drafts and read access to the repo, nothing else. Returns every question it would ask before building, every example no test can check, every open choice, every file it would need that Likely files leaves out, every Interface name another draft uses that Shared leaves out
 - Fill from the Miro board; a missing decision → step 1's Fails path
 - Done: comes back clean
 
