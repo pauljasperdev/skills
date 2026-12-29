@@ -39,7 +39,7 @@ disable-model-invocation: true
 
 ## Every step
 
-- **One thing per message**, in GRILL.md's form; up to 5 decisions, each with your recommendation
+- **One proposal per message**, in GRILL.md's form, your recommendations already in it; it ends in one question, and "ok" is yes to all of it
 - **Background** work digs facts (`$subagents`) or drafts the one next thing, silently; what reaches the spec owner is one proposal
 - **ok → Miro board**: on the ok, D rows into log.md; the write runs in the background per BOARD.md (Writes), exactly what was shown, nothing added; its "Added" line rides on your next message (GRILL.md)
 - **Terms**: a new UI word or code name comes with the item that introduces it, as one line (UI word · code name · meaning), and is ok'd with it
@@ -48,7 +48,7 @@ disable-model-invocation: true
 - **Nothing to change** → one line: "No table changes — ok?"
 - **Late scope**: an addition after Scope's ok comes with a cost line (what it adds, to which steps) before its yes
 - **Smallest first**: every step's first proposal is the smallest version that solves the Problem, built from what the repo has, a library ships or a product sells; it grows on the spec owner's word
-- **My addition**: a story, screen, service, table, setting or threshold that the asked-for behaviour works without, a reviewer's idea included, gets its own line: `My addition: <what> · costs <what it adds to build and run>`. The spec owner's ok puts it in; a reply that passes over it (another topic, a question back) leaves it out, and it is logged as in only with the ok quoted
+- **Extra**: a story, screen, service, table, setting or threshold that the asked-for behaviour works without, a reviewer's idea included, is a proposal of its own, in its own message, with what it costs to build and run; it goes in on the ok to that message
 - **House rules**: the repo's `AGENTS.md` / `CLAUDE.md` bind every draft; they stay in the repo, off the board
 
 ## Log
@@ -133,7 +133,7 @@ Interfaces are what crosses between services: service shapes, schemas, events, e
 - A fresh read-only subagent that never saw the chat or the log; it gets the Miro board as read (BOARD.md, Read) and the repo. It answers in this order:
   1. What can go: every story, service, table, setting and interface the Problem is solved without
   2. What is missing: every example traces to an interface or a table; one name per thing across frames, Terms, glossary and code; how do we see it working; how do we roll back. Graded blocker · should · nit
-- The cuts first, as one message; then one finding per message with the smallest fix, a fix that adds a piece being a My addition; the nits together as one item; fixes follow going back
+- The cuts first, as one message; then one finding per message with the smallest fix, a fix that adds a piece being an Extra; the nits together as one item; fixes follow going back
 - "How we see it working" and "how we roll back", once ok'd → the Scope frame
 - Done: every cut decided; no blocker or should left; the spec owner's ok → board status `Ready for tickets <date> @ <commit>`; next: `/miro-tickets <board>`
 

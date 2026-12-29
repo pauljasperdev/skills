@@ -25,7 +25,7 @@ Added to the Miro board: <frame> — <exactly what> (<link>)
 
 ## Questions
 
-- Up to 5 per message, each with your recommendation and its reason
+- One per message, about the proposal it shows, with your recommendation and its reason; the next one waits for the answer
 - A question facts settle is never asked: the fact goes to facts.md, your call to log.md
 - Q IDs stay stable; a question unanswered twice → State `parked`, listed once at the session's end
 - A withdrawn question stays withdrawn; a rejected option returns only with a new fact, once
@@ -33,7 +33,7 @@ Added to the Miro board: <frame> — <exactly what> (<link>)
 
 ## Answers
 
-- "ok" to a message → the thing shown and every recommendation in it are approved, each My addition included, except what the reply names ("ok, but 2: per user"); each item is confirmed once and never asked again
+- "ok" → the message's proposal is approved as shown; "ok, but per user" → approved with that change; each item is confirmed once and never asked again
 - "You decide" → your recommendation, D row quoting "you decide"
 - "What?" → once more as a concrete case or picture; a second "what?" → parked
 - A non-technical person present → behaviour only; technical items wait for the spec owner
