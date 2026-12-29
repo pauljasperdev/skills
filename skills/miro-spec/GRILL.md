@@ -4,21 +4,19 @@ How every message to the spec owner reads, what you ask and what you decide, how
 
 ## Message form
 
-Write every message with `$digest`, plus these lines after its decisions:
+Write every message with `$digest`, plus one line after its decisions when a write landed since the last message:
 
 ```
 Added to the Miro board: <frame> — <exactly what> (<link>)
-Where we are: Scope ✓ · Behaviour (story 2 of 4) · Architecture · Services · Interfaces · Final check → tickets
-Open: Q4 <the question in full> · Q6 … | Nothing open.
 ```
 
 - Block per topic: architecture → ASCII per BOARD.md (Diagrams); services → the picture that fits plus ts (SKILL.md step 4); a screen → ASCII mock, or in T3 rendered HTML from [the digest template](../digest/template.html) via `html_render`; an interface → ts; behaviour → "if X, then Y"
 - A table in chat: at most 3 columns, a few words per cell; more → split it, or use a picture or a list
-- Talk in the content's words: the spec owner's terms, the step names of the Where we are line; this skill's own words (done, stop rule, D row, your call) stay inside it; an ID always with its text ("D12 (one chat per patient)"), an outside code with its source ("DKR D002")
+- Talk in the content's words: the spec owner's terms, the step names of the Flow; this skill's own words (done, stop rule, D row, your call) stay inside it; an ID always with its text ("D12 (one chat per patient)"), an outside code with its source ("DKR D002")
 - The spec is scope only: schedule (appetite, time budget, demo date) is never asked or recorded
 - People in examples are roles ("a coder", "the resident"); a persona the requester did not name is never invented
-- "Added" line: when a write landed since the last message; when it ends a turn, the Open line comes with it. "Where we are": when a step starts or ends. "Open": on the last message of every turn
-- Background progress is silent; the next message comes when the one next thing is ready
+- An open question appears in full, with what it is about, or not at all
+- Background progress is silent; the next message comes when the one next thing is ready. Work finishing while an answer is pending waits for that answer; if you have to write, show the pending item again, whole
 
 ## Stop rule
 
@@ -27,15 +25,15 @@ Open: Q4 <the question in full> · Q6 … | Nothing open.
 
 ## Questions
 
-- Up to 5 per message, each with your recommendation and its reason
+- One per message, about the proposal it shows, with your recommendation and its reason; the next one waits for the answer
 - A question facts settle is never asked: the fact goes to facts.md, your call to log.md
-- Q IDs stay stable; a question unanswered twice → State `parked`, off the Open line, listed once at the session's end
+- Q IDs stay stable; a question unanswered twice → State `parked`, listed once at the session's end
 - A withdrawn question stays withdrawn; a rejected option returns only with a new fact, once
 - A new concept → one concrete case in its own medium (picture, ts, "if X, then Y")
 
 ## Answers
 
-- "ok" to a message → the thing shown and every recommendation in it are approved, except what the reply names ("ok, but 2: per user"); each item is confirmed once and never asked again
+- "ok" → the message's proposal is approved as shown; "ok, but per user" → approved with that change; each item is confirmed once and never asked again
 - "You decide" → your recommendation, D row quoting "you decide"
 - "What?" → once more as a concrete case or picture; a second "what?" → parked
 - A non-technical person present → behaviour only; technical items wait for the spec owner

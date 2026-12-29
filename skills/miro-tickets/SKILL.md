@@ -35,12 +35,13 @@ The Miro board is what will be built; an issue is one slice of it, built AFK by 
 
 ## 4. Cut
 
-- **Slice 1**: the thinnest working path end to end that also lands every shared type, every adds-only migration and each breaking change's add-new step; every other slice is blocked by it
-- **Then tracer bullets**: each a thin path through every service it needs, one fresh session, verifiable alone; extra blockers only along an Architecture arrow; prefer a wide frontier
-- **Breaking table change**: move readers (one slice per group of readers) → remove old (blocked by every move)
+- **One slice = one small PR**: one change, said in one sentence, reviewed in one sitting, tested alone. Tables, a service, its callers and its screen are usually separate slices
+- **Merges alone**: main stays shippable after every slice; unfinished work stays hidden the way the repo's `AGENTS.md` says, else backend first and the entry point (route, button, menu item) last
+- **Shared types and tables** come with the first slice that uses them; blockers only where a slice needs another's code; prefer a wide frontier
+- **Breaking table change**: add new → move readers (one slice per group of readers) → remove old (blocked by every move)
 - **Human needed**: a slice that needs a person (an account, a secret, a manual run, a review) is marked with who and what
 - **Coverage**: every E in exactly one slice; every interface and table change introduced by exactly one slice
-- In chat: one table (slice · what the user notices · blocked by · examples · human needed), the order, the critical path
+- In chat: one table (slice · what the user notices, or "hidden" · blocked by · examples · human needed), the order, the critical path
 - Done: the spec owner's ok on slices, order and blockers
 
 ## 5. Write
@@ -65,14 +66,15 @@ Needs a human: <who, what> ← only when marked
 <copied verbatim from the Interfaces frame: what this slice builds, then what it uses>
 ```
 
+Shared: <each name above another slice uses> → <that slice's issue title>
 Data: <table change and its step, from the Data frame>
 Names: <UI word> = `<CodeName>`, from Terms
 
-## May touch
+## Likely files
 
 - `<path>`: <why>
 
-Anything outside this list, or a real gap → comment the question here naming the spec owner, end your run.
+A hint: change whatever the goal needs. A missing decision only the spec owner can make → comment the question here naming them, end your run.
 
 ## Out of scope
 
@@ -87,7 +89,7 @@ Anything outside this list, or a real gap → comment the question here naming t
 
 ## 6. Cold read
 
-- A fresh subagent with the drafts and read access to the repo, nothing else. Returns every question it would ask before building, every example no test can check, every open choice, every file it would need outside May touch
+- A fresh subagent with the drafts and read access to the repo, nothing else. Returns every question it would ask before building, every example no test can check, every open choice, every file it would need that Likely files leaves out, every Interface name another draft uses that Shared leaves out
 - Fill from the Miro board; a missing decision → step 1's Fails path
 - Done: comes back clean
 

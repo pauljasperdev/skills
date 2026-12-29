@@ -58,8 +58,9 @@ Build exactly what was asked. Minimal code, verified. Every line is a liability.
 
 ## 6. Review
 
-- Fresh subagent (`$subagents`): diff + request, not your reasoning
+- Fresh subagent (`$subagents`): diff + request + the goal in one sentence, not your reasoning
 - Check:
+  - what the goal works without, requested mechanisms included
   - code in the wrong module or package
   - details leaking across interfaces (storage, vendor types, config, env, internal errors)
   - dependency direction, reaching into internals
