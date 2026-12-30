@@ -18,6 +18,7 @@ The issues `/miro-tickets` filed are complete: their design was approved in `/mi
 - Miro board link from the user; none → ask. Read the Header only (BOARD.md, Read): board status, repo, Issues link
 - Board status not `Ticketed` → one line: "run `/miro-tickets <board>`"; stop
 - The spec's issues: every issue in the header's repo whose body starts with `Spec: [<title>](<this board link>)`; `gh issue list -R <owner>/<repo> --state all --limit 1000 --json number,body`, filtered on that first line (search splits the board id), then per issue `gh issue view <N> -R <owner>/<repo> --json number,title,url,state,body,comments,blockedBy,closedByPullRequestsReferences`
+- The overview issue, their parent, has no `Spec:` line and is never one of them: never sent, never counted as open
 - Done: every issue of the spec read, with its blockers, thread and PR
 
 ## 2. Pick the wave
