@@ -28,7 +28,7 @@ Example: a coder asks a chat about one patient's documents (roles, never real pe
 
 | Frame | Holds | Widget | Example |
 |---|---|---|---|
-| Header | title, goal (the "notice is different" sentence), board status (`Drafting` · `Ready for tickets <date> @ <commit>` · `Ticketed`), repo, spec owner, people, log path, Issues link, Index of frame links | 90 bold title; textAreas | `Board status: Drafting · Repo: acme/app · Spec owner: Paul · Log: ~/.miro-spec/uXjV…/` |
+| Header | title, goal (the "notice is different" sentence), board status (`Drafting` · `Ready for tickets <date> @ <commit>` · `Ticketed`), repo, spec owner, people, log path, Issues link (the overview issue, set by `/miro-tickets`), Index of frame links | 90 bold title; textAreas | `Board status: Drafting · Repo: acme/app · Spec owner: Paul · Log: ~/.miro-spec/uXjV…/` |
 | Scope | problem in the requester's words; where we are → where we go; In and Out cards, each with why; Must keep working; at the final check: how we see it working, how we roll back | headline + cards + ≤5 lines | `Out: a view of what users ask · why: we query the database` |
 | Behaviour | per story its rules, per rule one example and one failure; per screen its 5 states | table: ID · Story · Rule · Example · If … then … · Why; per screen 5 shape groups + twin | `E3 · coder asks · answers cite sources · "which drugs?" → list with document and page · if no document matches, then "nothing found in this patient's documents" · coders check before coding` |
 | Architecture | the picked diagram, today → target; why, why not the others | one diagram + ≤5 lines | `web → chat: streams answer · new` |

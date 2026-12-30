@@ -85,27 +85,52 @@ A hint: change whatever the goal needs. A missing decision only the spec owner c
 - Self-contained: copy the board slice once; the builder never needs to open the Miro board
 - Every interface name and type from the board verbatim; inside each service the builder chooses
 - Title: the outcome in domain words, ≤12 words; body ≤ ~800 words plus code; over → split the slice
-- Done: one body per approved slice; coverage unchanged
+- Two or more slices → one more file, the **overview issue**: the parent of every slice, never built, so an agent on the Miro board or on any one issue finds the rest. Title: `<board title>: overview of all issues`. Body, as in:
+
+````markdown
+The whole of <board title>, on one page. Nothing is built in this issue; its sub-issues are the complete work.
+
+**Goal:** <the header's goal>
+**What gets built:** [Miro board](<board link>)
+
+## How the parts fit together
+
+- <part, in domain words>: <slice> → <slice>, after <slice>
+
+What an issue waits for is its "blocked by"; where this page differs, the issue is right.
+
+## For agents
+
+- Build only your own issue; it is complete. Look here for what comes before, after and beside it.
+- Work that belongs to another sub-issue stays there.
+````
+
+- The overview names every slice once, by title in the draft, by `#<N>` once step 7 files it; titles and progress GitHub then shows in its sub-issue list. Its first line never starts with `Spec:`, the mark `/miro-build` finds slices by
+- Done: one body per approved slice, plus the overview; coverage unchanged
 
 ## 6. Cold read
 
-- A fresh subagent with the drafts and read access to the repo, nothing else. Returns every question it would ask before building, every example no test can check, every open choice, every file it would need that Likely files leaves out, every Interface name another draft uses that Shared leaves out
+- A fresh subagent with the slice drafts and read access to the repo, nothing else. Returns every question it would ask before building, every example no test can check, every open choice, every file it would need that Likely files leaves out, every Interface name another draft uses that Shared leaves out
 - Fill from the Miro board; a missing decision → step 1's Fails path
 - Done: comes back clean
 
 ## 7. Publish
 
 - In chat: a link to each body file and what changed since the approved cut; ok → publish
-- Repo from the header; tracker conventions from its `AGENTS.md` / `CLAUDE.md`. Blockers first: `gh issue create -R <owner>/<repo> --title … --body-file <file> --blocked-by <N,…> [--parent <N> | --milestone <name>]`; human-needed issues get the repo's label for that, if one exists
-- Re-read each issue: body, `blockedBy`, parent
-- Miro board, one write: header Issues link, board status `Ticketed`; no issue content on the board
-- Last message: per issue link, blockers; the frontier ready to dispatch; end: "next: `/miro-build <board>`"
-- Done: every issue verified; the header links the issues; board status Ticketed
+- Repo from the header; tracker conventions from its `AGENTS.md` / `CLAUDE.md`. In this order:
+  1. The overview issue (none for a single slice): `gh issue create -R <owner>/<repo> --title … --body-file <file> [--parent <N>] [--milestone <name>]`, its parent only one the user or the repo names
+  2. The slices one at a time, blockers first: the same command with `--parent <overview>` and `--blocked-by <N,…>`; human-needed issues get the repo's label for that, if one exists
+  3. `gh issue edit <overview> --body-file <file> --add-blocked-by <every slice>`: slice titles in the body now `#<N>`; while blocked, no dispatcher picks it up
+- Re-read each issue: body, `blockedBy`, parent; the overview: every slice in its `subIssues` and in its body
+- Miro board, one write: header Issues link → the overview issue (a single slice: that issue), board status `Ticketed`; no issue content on the board
+- Last message: the overview's link; per issue link, blockers; the frontier ready to dispatch; end: "next: `/miro-build <board>`"
+- Done: every issue verified; the header links the overview; board status Ticketed
 
 ## Ticketed mode
 
-Both checks, per issue: open → the first, closed → the second.
+Both checks, per slice issue: open → the first, closed → the second.
 
 - **Board changed since**: an open issue whose copied slice differs from the board → the edited body shown in chat; ok → edit it and comment what changed; it has a thread or an open PR → comment only
-- **After the build**: one read-only subagent compares the merged code with each frame: every E tested, every interface as on the board, every table change in its migrations, nothing outside the board. Gaps → new slices, shown in chat as in step 4; code that should change the board instead → before → after in chat; ok → update that frame per BOARD.md, append its D row to the log folder's log.md, refresh snapshot.json, then one line naming exactly what changed
-- Done: every gap is a filed issue or an approved board change
+- **After the build**: one read-only subagent compares the merged code with each frame: every E tested, every interface as on the board, every table change in its migrations, nothing outside the board. Gaps → new slices, shown in chat as in step 4, filed as in step 7 under the existing overview; code that should change the board instead → before → after in chat; ok → update that frame per BOARD.md, append its D row to the log folder's log.md, refresh snapshot.json, then one line naming exactly what changed
+- **Overview**: slices added, dropped or reordered → its body and `blockedBy` follow; every slice closed and no gap left → close it
+- Done: every gap is a filed issue or an approved board change; the overview matches its sub-issues
